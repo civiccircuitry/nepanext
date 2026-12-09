@@ -13,7 +13,7 @@ CONTENT = os.path.join(ROOT, "content")
 SITE_NAME = "NEPA Next"
 TAGLINE = "A weekly record of public decisions in Northeastern Pennsylvania"
 # The address the feed uses for links. Change it when the custom domain is pointed here.
-BASE_URL = "https://civiccircuitry.github.io/nepanext/"
+BASE_URL = "https://nepanext.com/"
 
 def read(path):
     raw = open(path, encoding="utf-8").read()
