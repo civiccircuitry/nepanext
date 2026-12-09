@@ -1,0 +1,95 @@
+/* NEPA Next. One typeface, Literata, self hosted under the SIL Open Font License (fonts/OFL.txt).
+   The palette is the region's ground: river slate, culm grey, and the ochre of iron in mine water,
+   kept for dates, since dates are what a record of decisions is about. */
+@font-face { font-family: "Literata"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/literata-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Literata"; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/literata-latin-400-italic.woff2) format("woff2"); }
+@font-face { font-family: "Literata"; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/literata-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Literata"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/literata-latin-700-normal.woff2) format("woff2"); }
+
+:root {
+  --paper: #f3f5f2;
+  --ink: #1b2225;
+  --muted: #4b5457;
+  --river: #22545d;
+  --ochre: #9a6416;
+  --rule: #cfd7d4;
+  --wash: #e6ebe8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121719; --ink: #e5ebe8; --muted: #a3aeab; --river: #86bcc4;
+    --ochre: #e2a64e; --rule: #2d3739; --wash: #1a2124;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121719; --ink: #e5ebe8; --muted: #a3aeab; --river: #86bcc4;
+  --ochre: #e2a64e; --rule: #2d3739; --wash: #1a2124;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 1.125rem/1.65 "Literata", Georgia, serif;
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+a { color: var(--river); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--ochre); outline-offset: 2px; border-radius: 2px; }
+
+.skip { position: absolute; left: -999px; top: 0; padding: 0.5rem 1rem; background: var(--ink); color: var(--paper); }
+.skip:focus { left: 1rem; top: 1rem; }
+
+.mast, main, .foot { width: 100%; max-width: 46rem; margin: 0 auto; padding-left: 1rem; padding-right: 1rem; }
+@media (min-width: 64rem) { .mast, main, .foot { max-width: 52rem; padding-left: 7rem; } }
+
+.mast { padding-top: 2.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--rule); }
+.mark { display: inline-block; font-weight: 700; font-size: 1.9rem; line-height: 1; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.mark span { font-weight: 400; font-style: italic; color: var(--river); }
+.tag { margin: 0.4rem 0 0.9rem; color: var(--muted); font-size: 1rem; }
+nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; font-size: 1rem; }
+nav a { color: var(--ink); text-decoration: none; padding: 0.15rem 0; border-bottom: 2px solid transparent; }
+nav a:hover { border-bottom-color: var(--rule); }
+nav a[aria-current="page"] { border-bottom-color: var(--ochre); }
+
+main { padding-top: 2.5rem; padding-bottom: 3rem; }
+h1 { font-weight: 600; font-size: clamp(1.9rem, 4.6vw, 2.75rem); line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 1.5rem; max-width: 22ch; }
+
+/* The week at a glance: the dates hang, the headlines align. */
+.glance { list-style: none; margin: 0 0 2.75rem; padding: 1.1rem 0 0; border-top: 1px solid var(--rule); }
+.glance li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.75rem; padding: 0.3rem 0; line-height: 1.4; }
+.glance a { color: var(--ink); text-decoration: none; }
+.glance a:hover { text-decoration: underline; text-decoration-color: var(--rule); }
+.glance .when, .item .when { color: var(--ochre); font-weight: 600; font-size: 0.95rem; white-space: nowrap; padding-top: 0.12em; }
+
+/* Each item: on a wide screen the date moves into the margin, so the record reads down a line of dates. */
+h2 { font-weight: 600; line-height: 1.25; letter-spacing: -0.005em; }
+h2.item { font-size: 1.45rem; margin: 2.75rem 0 0.9rem; display: flex; flex-direction: column; gap: 0.25rem; scroll-margin-top: 1rem; }
+@media (min-width: 64rem) {
+  h2.item { position: relative; }
+  h2.item .when { position: absolute; left: -6.25rem; width: 5.5rem; text-align: right; top: 0.3rem; }
+}
+h2.section { font-size: 1.3rem; margin: 3.25rem 0 0.9rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+
+p, li { max-width: 40rem; }
+.record ol:not(.glance) { padding-left: 1.4rem; }
+.record ol:not(.glance) li { margin: 0.5rem 0; }
+.record p > strong:first-child { font-weight: 600; }
+
+.stamp { margin-top: 3rem; color: var(--muted); font-size: 0.95rem; }
+
+.archive { list-style: none; padding: 0; margin: 0; }
+.archive li { padding: 1.25rem 0; border-top: 1px solid var(--rule); }
+.archive a { font-size: 1.3rem; font-weight: 600; }
+.archive p { margin: 0.4rem 0 0; color: var(--muted); }
+
+.prose h2 { font-size: 1.3rem; margin: 2.25rem 0 0.6rem; }
+
+.foot { padding-top: 1.5rem; padding-bottom: 3rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.95rem; }
+
+@media (max-width: 30rem) {
+  body { font-size: 1.0625rem; }
+  .glance li { grid-template-columns: 4rem 1fr; gap: 0.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
