@@ -9,7 +9,7 @@ edition. Everything else lives in its own folder under content/:
     records/    the weekly record of public decisions, one Markdown file a week
     reports/    readings at three scales: the United States, Pennsylvania, the region
     charts/     one JSON file per chart; the edition names the chart of the week
-    network/    models, guides and resources for the Just development page
+    network/    policies, models, guides and resources for the Policy and development page
     notes/      field notes by the editor, when there are any
 
 A record item may end with two plain lines, which the build takes out of the text and shows as
@@ -35,7 +35,7 @@ import markdown
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(ROOT, "content")
 SITE_NAME = "NEPA Next"
-TAGLINE = "A civic lab for Northeastern Pennsylvania, updated every Friday"
+TAGLINE = "A civic and policy lab for Northeastern Pennsylvania, updated every Friday"
 BASE_URL = "https://nepanext.com/"
 
 # The plain words readers see. Each has a short line for the top of its page.
@@ -67,6 +67,7 @@ KINDS = {"Reading": "A reading sets out what one source or one body of evidence 
          "Piece": "A piece is the editor's own argument, in his voice, and is marked as such."}
 RESOURCE_TYPES = {
     "Opportunity": "Grants, comment periods and calls with a date attached.",
+    "Policy": "Laws, rules, orders and proposals from government at every level that bear on the region.",
     "Model": "Ordinances and agreements other places in the region have passed, to read side by side.",
     "Guide": "Public guidance from agencies.",
     "From the network": "Work from organizations NEPA Next shares, credited and linked to their own pages.",
@@ -366,23 +367,6 @@ SCALE_FILL = {"region": "#1d4f91", "pa": "#3570b6", "appalachia": "#86b2e3", "na
 SCALE_INK = {"region": "#ffffff", "pa": "#ffffff", "appalachia": "#14212b", "nation": "#14212b"}
 
 
-STEP_PATH = "M8.5 30.5H16.5V22.5H24.5V14.5H30"
-
-
-def logo(size=40):
-    """The mark: a blue tile with two white steps rising, and an ochre dot on the top step, for next."""
-    return ('<svg class="logo" width="' + str(size) + '" height="' + str(size) + '" viewBox="0 0 40 40" '
-            'aria-hidden="true" focusable="false"><rect class="lg-bg" width="40" height="40" rx="9" fill="#1d4f91"/>'
-            '<path class="lg-steps" d="' + STEP_PATH + '" fill="none" stroke="#ffffff" stroke-width="3.6" '
-            'stroke-linecap="round" stroke-linejoin="round"/><circle class="lg-dot" cx="31" cy="14.5" r="3.4" '
-            'fill="#e3a956"/></svg>')
-
-
-FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" '
-           'fill="#1d4f91"/><path d="' + STEP_PATH + '" fill="none" stroke="#ffffff" stroke-width="3.6" '
-           'stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="14.5" r="3.4" fill="#e3a956"/></svg>\n')
-
-
 WORDMARK = '<span class="word"><span class="w1">NEPA</span><span class="w2">NEXT</span></span>'
 
 
@@ -596,7 +580,7 @@ def chart_figure(c, up, heading="h2", link=True):
 
 NAV = [("records/index.html", "Record", "records"), ("rundown/index.html", "The Rundown", "rundown"),
        ("reports/index.html", "Reports", "reports"), ("charts/index.html", "Charts", "charts"),
-       ("development/index.html", "Just development", "development"), ("explore.html", "Explore", "explore"),
+       ("development/index.html", "Policy and development", "development"), ("explore.html", "Explore", "explore"),
        ("about.html", "About", "about")]
 
 
@@ -630,14 +614,13 @@ def page(rel, title, body, current="", description="", notes=False, wide=False):
 <meta property="og:description" content=\"""" + desc + """\">
 <meta property="og:url" content=\"""" + canonical + """\">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href=\"""" + up + """favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href=\"""" + up + """style.css?v=""" + STYLE_VERSION + """">
 <link rel="alternate" type="application/atom+xml" title="NEPA Next" href=\"""" + up + """feed.xml">
 </head>
 <body class=\"""" + ("wide" if wide else "narrow") + """\">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="mast">
-  <a class="brand" href=\"""" + up + """index.html" aria-label="NEPA Next, home">""" + logo() + WORDMARK + """</a>
+  <a class="brand" href=\"""" + up + """index.html" aria-label="NEPA Next, home">""" + WORDMARK + """</a>
   <nav aria-label="Site">""" + links + """</nav>
 </header>
 <main id="main">
@@ -645,7 +628,7 @@ def page(rel, title, body, current="", description="", notes=False, wide=False):
 </main>
 <footer class="foot">
   <div class="foot-in">
-  <p class="foot-brand">""" + logo(28) + """<span>NEPA Next is a civic lab for Northeastern Pennsylvania. This site is its home base, updated every Friday.</span></p>
+  <p class="foot-brand"><span>NEPA Next is a civic and policy lab for Northeastern Pennsylvania. This site is its home base, updated every Friday.</span></p>
   <p>Follow by <a href=\"""" + up + """feed.xml">feed</a>. See <a href=\"""" + up + """editions/index.html">past editions</a>.
   Mistakes are corrected in place and listed on the <a href=\"""" + up + """corrections.html">corrections</a> page.
   Open data and maps for the region are at <a href="https://nepadata.com">NEPA Data</a>, a NEPA Next project.</p>
@@ -744,9 +727,9 @@ def landing(edition, record, chart, reports, resources, rundown, up=""):
 
     hero = ('<section class="hero">\n<p class="edition">Edition ' + esc(m["number"]) + ", " + day_date(d) + "</p>\n"
             '<h1 class="hero-name" aria-label="NEPA Next"><span class="w1">NEPA</span><span class="w2">NEXT</span></h1>\n'
-            '<p class="sub">A civic lab for Northeastern Pennsylvania.</p>\n'
+            '<p class="sub">A civic and policy lab for Northeastern Pennsylvania.</p>\n'
             '<p class="lede">A weekly record of the region\'s public decisions, a rundown of news and research, reports, '
-            "and resources for development. Updated every Friday.</p>\n</section>")
+            "and resources for policy and development. Updated every Friday.</p>\n</section>")
 
     doors = []
     doors.append(door(rhref, "This week's record", len(items), "decisions and proposals, each with its sources",
@@ -766,7 +749,7 @@ def landing(edition, record, chart, reports, resources, rundown, up=""):
     types = {}
     for r in resources:
         types[r["meta"]["type"]] = types.get(r["meta"]["type"], 0) + 1
-    doors.append(door("development/index.html", "Just development", len(resources), "models, guides and partners' work",
+    doors.append(door("development/index.html", "Policy and development", len(resources), "policies, models, guides and partners' work",
                       "".join('<span class="d-line"><b>' + str(n) + "</b> " + esc(t if t != "From the network" else
                                                                                    "from partners") + "</span>"
                               for t, n in types.items())))
@@ -970,11 +953,11 @@ def build():
         else:
             sections += '<p class="empty">Nothing here yet.</p>'
         sections += "</section>"
-    put("development/index.html", "Just development", '<h1>Just development</h1>\n<p class="intro">Development that '
-        "leaves the people who live here better off is a choice places make, one ordinance and one agreement at a time. "
-        "This page gathers what others in the region and the wider Appalachian network have written, passed or learned, "
-        "so it can be read side by side. Each entry links to its own source and credits whoever made it.</p>\n" +
-        sections, "development", "Models, guides and resources for development in Northeastern Pennsylvania.")
+    put("development/index.html", "Policy and development", '<h1>Policy and development</h1>\n<p class="intro">'
+        "Policy and just development: the laws, rules and orders that shape what gets built in the region and who pays "
+        "for it, and what others in the region and the wider Appalachian network have written, passed or learned, so it "
+        "can be read side by side. Each entry links to its own source and credits whoever made it.</p>\n" +
+        sections, "development", "Policies, models, guides and resources for development in Northeastern Pennsylvania.")
 
     # topics and places
     by_topic = {t: [] for t in TOPICS}
@@ -1087,7 +1070,6 @@ def build():
                          "\"/>\n<link rel=\"self\" href=\"" + BASE_URL + "feed.xml\"/>\n<id>" + BASE_URL + "</id>\n<updated>" +
                          feed_items[0][0] + "T12:00:00Z</updated>\n<author><name>" + SITE_NAME + "</name></author>\n" +
                          entries + "</feed>\n")
-    pages["favicon.svg"] = FAVICON
 
     problems = check_public(pages)
     if problems:

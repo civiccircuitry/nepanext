@@ -1,7 +1,6 @@
 /* NEPA Next. One typeface, Literata, self hosted under the SIL Open Font License (fonts/OFL.txt).
    The palette is river blue, for the Susquehanna and the Lackawanna and the Lehigh, with the ochre of
-   iron in mine water kept for dates and for the one dot in the mark: the next thing. The mark is a
-   blue tile with two steps rising to that dot; the name is set in capitals, NEPA in ink, NEXT in blue. Every mark also carries its light color in the page itself, so nothing goes
+   iron in mine water kept for dates. The name is set in capitals, NEPA in ink, NEXT in blue. Every chart mark also carries its light color in the page itself, so nothing goes
    blank before this file loads. */
 @font-face { font-family: "Literata"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/literata-latin-400-normal.woff2) format("woff2"); }
 @font-face { font-family: "Literata"; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/literata-latin-400-italic.woff2) format("woff2"); }
@@ -64,12 +63,9 @@ a:hover { text-decoration-thickness: 2px; }
 .mast, main, .foot-in { width: 100%; max-width: 72rem; margin: 0 auto; padding-left: 1rem; padding-right: 1rem; }
 @media (min-width: 48rem) { .mast, main, .foot-in { padding-left: 2rem; padding-right: 2rem; } }
 
-/* The masthead: the mark and the word, then the sections. */
+/* The masthead: the name, then the sections. */
 .mast { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 2rem; padding-top: 1.4rem; padding-bottom: 1.1rem; }
 .brand { display: inline-flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--ink); }
-.logo { flex: none; }
-:root[data-theme="dark"] .logo .lg-bg { fill: #2a63ad; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo .lg-bg { fill: #2a63ad; } }
 .word { font-weight: 700; font-size: 1.6rem; line-height: 1; letter-spacing: 0.03em; }
 .word .w1 { color: var(--ink); }
 .word .w2 { color: var(--blue); }
@@ -174,7 +170,7 @@ body.wide main { padding-top: 0; }
 .hero-name { letter-spacing: 0.03em; font-weight: 700; }
 .hero-name .w1 { color: var(--on-deep); }
 .hero-name .w2 { color: #a9cdf6; }
-.sub { font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 600; color: var(--on-deep); margin: -0.4rem 0 0.6rem; }
+.sub { font-size: clamp(1.3rem, 2.6vw, 1.7rem); line-height: 1.3; font-weight: 600; color: var(--on-deep); margin: -0.4rem 0 0.6rem; }
 .lede { font-size: 1.15rem; color: var(--on-deep-muted); max-width: 36rem; margin: 0; }
 .hero :focus-visible { outline-color: #e3a956; }
 
