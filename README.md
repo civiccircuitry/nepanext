@@ -17,7 +17,8 @@ anything, and stops with a message naming the file and the problem if a check fa
 1. The week's record in `content/records/`.
 2. A chart in `content/charts/`.
 3. An edition file in `content/editions/`, named by the Friday's date, that points at both.
-4. Any reports or resources that are ready. Neither is required every week.
+4. The week's Rundown in `content/rundown/`.
+5. Any reports or resources that are ready. Neither is required every week.
 
 The front page is built from the newest edition.
 
@@ -98,6 +99,20 @@ drawn:
 
 The two files of 11 December 2026 are working examples. Each chart is drawn twice, once for wide
 screens and once for phones, and has a hover label on every bar.
+
+## The Rundown
+
+One JSON file a week in `content/rundown/`, named by the Friday's date, with `date`, `window` and
+a list of `items`. Each item has:
+
+    {"c": "dc", "s": "region", "d": "2026-12-10", "o": "Outlet", "t": "Headline as printed",
+     "u": "https://the.source/page", "n": "One plain sentence on what the source reports."}
+
+`c` is the subject: dc (data centers), energy, land (land, water and mine lands), dev
+(development, housing and transit), gov (government and budgets), econ (jobs and the economy),
+health (health, services and democracy) or data (research and data). `s` is the scale: region,
+pa, appalachia or nation. The build draws the bars on the front page and the Rundown page from
+these, and stops if a field is missing, a subject or scale is unknown, or a link is not https.
 
 ## A resource
 

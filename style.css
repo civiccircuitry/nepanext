@@ -1,7 +1,8 @@
 /* NEPA Next. One typeface, Literata, self hosted under the SIL Open Font License (fonts/OFL.txt).
    The palette is river blue, for the Susquehanna and the Lackawanna and the Lehigh, with the ochre of
-   iron in mine water kept for dates and for the one dot in the mark: the next thing. The mark is the
-   ten counties as tiles, roughly where they lie, with that dot in the open corner. */
+   iron in mine water kept for dates and for the one dot in the mark: the next thing. The mark is a
+   blue tile with an N. Every mark also carries its light color in the page itself, so nothing goes
+   blank before this file loads. */
 @font-face { font-family: "Literata"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/literata-latin-400-normal.woff2) format("woff2"); }
 @font-face { font-family: "Literata"; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/literata-latin-400-italic.woff2) format("woff2"); }
 @font-face { font-family: "Literata"; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/literata-latin-600-normal.woff2) format("woff2"); }
@@ -25,6 +26,9 @@
   /* the map's ramp: none, one, two, three or more */
   --t0: #e8eef3; --t1: #c9dcf0; --t2: #8fb6e0; --t3: #1d5fa3;
   --t0-ink: #4d5b66; --t1-ink: #14212b; --t2-ink: #14212b; --t3-ink: #ffffff;
+  /* the Rundown's four scales: one blue, darkest nearest home */
+  --s-region: #1d4f91; --s-pa: #3570b6; --s-appalachia: #86b2e3; --s-nation: #c3d9f1;
+  --s-region-ink: #ffffff; --s-pa-ink: #ffffff; --s-appalachia-ink: #14212b; --s-nation-ink: #14212b;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -33,6 +37,8 @@
     --c1: #5a9ae6; --c2: #d08a2e;
     --t0: #1a2430; --t1: #24405f; --t2: #2f5f91; --t3: #5a9ae6;
     --t0-ink: #a2b0bc; --t1-ink: #e6edf3; --t2-ink: #ffffff; --t3-ink: #0f1720;
+    --s-region: #a9d0fa; --s-pa: #6aa3e6; --s-appalachia: #3b6ea9; --s-nation: #27476d;
+    --s-region-ink: #0f1720; --s-pa-ink: #0f1720; --s-appalachia-ink: #ffffff; --s-nation-ink: #e6edf3;
   }
 }
 :root[data-theme="dark"] {
@@ -41,6 +47,8 @@
   --c1: #5a9ae6; --c2: #d08a2e;
   --t0: #1a2430; --t1: #24405f; --t2: #2f5f91; --t3: #5a9ae6;
   --t0-ink: #a2b0bc; --t1-ink: #e6edf3; --t2-ink: #ffffff; --t3-ink: #0f1720;
+  --s-region: #a9d0fa; --s-pa: #6aa3e6; --s-appalachia: #3b6ea9; --s-nation: #27476d;
+  --s-region-ink: #0f1720; --s-pa-ink: #0f1720; --s-appalachia-ink: #ffffff; --s-nation-ink: #e6edf3;
 }
 
 * { box-sizing: border-box; }
@@ -66,8 +74,9 @@ a:hover { text-decoration-thickness: 2px; }
 /* The masthead: the mark and the word, then the sections. */
 .mast { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 2rem; padding-top: 1.4rem; padding-bottom: 1.1rem; }
 .brand { display: inline-flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--ink); }
-.logo .tiles rect { fill: var(--blue); }
-.logo .next { fill: var(--ochre); }
+.logo { flex: none; }
+:root[data-theme="dark"] .logo .lg-bg { fill: #2a63ad; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo .lg-bg { fill: #2a63ad; } }
 .word { font-weight: 700; font-size: 1.7rem; line-height: 1; letter-spacing: -0.01em; }
 .word span { font-weight: 400; font-style: italic; color: var(--blue); }
 nav { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; font-size: 1rem; }
@@ -133,10 +142,6 @@ h2.section { font-size: 1.3rem; margin: 3.25rem 0 0.9rem; padding-top: 1.25rem; 
 .prose td:first-child, .prose th:first-child { font-weight: 600; }
 .report table { display: block; overflow-x: auto; }
 
-/* Report scale: three rings, the region at the middle. */
-.scale circle { fill: none; stroke: var(--rule); stroke-width: 1.5; }
-.scale circle.on { fill: var(--blue); stroke: var(--blue); }
-.scale circle.on ~ circle { fill: var(--paper); }
 
 /* Charts. Thin marks, labels in text colors, numbers in a table beneath. */
 figure.chart { margin: 1.5rem 0 2.5rem; max-width: 46rem; }
@@ -164,47 +169,46 @@ figure.chart { margin: 1.5rem 0 2.5rem; max-width: 46rem; }
 details summary { cursor: pointer; color: var(--blue); font-size: 0.95rem; }
 figure table th, figure table td { text-align: left; padding: 0.4rem 0.75rem 0.4rem 0; border-bottom: 1px solid var(--rule); }
 
-/* The schematic county map. */
-.tilemap { display: block; width: 100%; max-width: 30rem; height: auto; font-family: "Literata", Georgia, serif; }
-.tilemap rect.t0 { fill: var(--t0); } .tilemap rect.t1 { fill: var(--t1); }
-.tilemap rect.t2 { fill: var(--t2); } .tilemap rect.t3 { fill: var(--t3); }
-.tilemap .tn { font-size: 15px; font-weight: 600; }
-.tilemap .tc { font-size: 24px; font-weight: 700; }
-.tilemap text.t0 { fill: var(--t0-ink); } .tilemap text.t1 { fill: var(--t1-ink); }
-.tilemap text.t2 { fill: var(--t2-ink); } .tilemap text.t3 { fill: var(--t3-ink); }
-.tilemap rect.state { fill: none; stroke: var(--ochre); stroke-width: 2; stroke-dasharray: 5 4; }
-.tilemap text.st { fill: var(--ink); }
-.tilemap a:hover rect:not(.state) { stroke: var(--ochre); stroke-width: 3; }
-.tilemap a:focus-visible rect { stroke: var(--ochre); stroke-width: 3; }
-.map-note { font-size: 0.9rem; color: var(--muted); margin: 0.6rem 0 0; max-width: 30rem; }
 
 /* ---------------------------------------------------------------- the front page */
 
 body.wide main { padding-top: 0; }
-.hero {
-  display: grid; gap: 2rem; align-items: center;
-  background: var(--deep); color: var(--on-deep);
-  margin: 0 -1rem; padding: 2.5rem 1rem 2.25rem;
-}
-@media (min-width: 48rem) { .hero { margin: 0 -2rem; padding: 3.25rem 2rem 3rem; border-radius: 0 0 14px 14px; } }
-@media (min-width: 60rem) { .hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 3rem; } }
-.edition { margin: 0 0 1rem; color: var(--on-deep-muted); font-size: 1rem; }
-.hero h1 { font-size: clamp(2.2rem, 5.4vw, 3.6rem); line-height: 1.07; letter-spacing: -0.022em; max-width: 15ch; margin: 0 0 1.25rem; color: var(--on-deep); }
-.lede { font-size: 1.15rem; color: var(--on-deep-muted); max-width: 34rem; margin: 0 0 1.75rem; }
-.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; }
-.btn { display: inline-block; padding: 0.65rem 1.1rem; border-radius: 6px; background: var(--on-deep); color: var(--deep); font-weight: 600; text-decoration: none; }
-.btn:hover { background: #ffffff; }
-.btn.quiet { background: transparent; color: var(--on-deep); box-shadow: inset 0 0 0 1.5px var(--on-deep-muted); }
-.btn.quiet:hover { box-shadow: inset 0 0 0 2px var(--on-deep); }
+.hero { background: var(--deep); color: var(--on-deep); margin: 0 -1rem; padding: 2.25rem 1rem 2.5rem; }
+@media (min-width: 48rem) { .hero { margin: 0 -2rem; padding: 3rem 2rem 3.25rem; border-radius: 0 0 14px 14px; } }
+.edition { margin: 0 0 0.9rem; color: var(--on-deep-muted); font-size: 1rem; }
+.hero h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); line-height: 1.08; letter-spacing: -0.02em; max-width: 18ch; margin: 0 0 1rem; color: var(--on-deep); }
+.lede { font-size: 1.15rem; color: var(--on-deep-muted); max-width: 36rem; margin: 0; }
 .hero :focus-visible { outline-color: #e3a956; }
-/* On the deep blue, the map takes its own ramp. */
-.hero .tilemap rect.t0 { fill: rgba(255, 255, 255, 0.07); }
-.hero .tilemap rect.t1 { fill: #3c6aa3; } .hero .tilemap rect.t2 { fill: #6f9ad0; } .hero .tilemap rect.t3 { fill: #c7dcf4; }
-.hero .tilemap text.t0 { fill: #a9bdd4; } .hero .tilemap text.t1 { fill: #ffffff; }
-.hero .tilemap text.t2, .hero .tilemap text.t3 { fill: #0f2442; }
-.hero .tilemap rect.state { stroke: #e3a956; }
-.hero .tilemap text.st { fill: #f4f6f8; }
-.hero .map-note { color: var(--on-deep-muted); }
+
+/* The doors: one per part of the site, each with its count and a small picture of what is inside. */
+.doors { list-style: none; padding: 0; margin: 1.75rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.door a { display: flex; flex-direction: column; height: 100%; padding: 1.1rem 1.2rem 1.2rem; border-radius: 10px; background: var(--wash); color: var(--ink); text-decoration: none; border: 1px solid transparent; }
+.door a:hover { border-color: var(--blue); }
+.d-title { font-weight: 600; font-size: 1.05rem; color: var(--blue); }
+.d-num { font-size: 2.6rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; margin-top: 0.4rem; }
+.d-unit { color: var(--muted); font-size: 0.95rem; line-height: 1.35; }
+.d-vis { display: block; margin-top: auto; padding-top: 0.9rem; }
+.d-line { display: block; font-size: 0.92rem; line-height: 1.35; color: var(--ink); margin-top: 0.3rem; }
+.d-line b { color: var(--date); font-weight: 600; margin-right: 0.25rem; }
+.tl { display: block; width: 100%; height: auto; font-family: "Literata", Georgia, serif; }
+.tl-t { font-size: 12px; fill: var(--muted); }
+.tl-dot { fill: var(--blue); }
+.tl-line { stroke: var(--rule); }
+
+/* Bars split by scale */
+.sbar { display: flex; height: 1.4rem; border-radius: 4px; overflow: hidden; gap: 2px; }
+.seg { display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 600; min-width: 3px; }
+.slegend { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.5rem 0 0.9rem; font-size: 0.88rem; color: var(--muted); }
+.slegend i { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; margin-right: 0.35rem; vertical-align: -0.05rem; }
+.door .slegend { margin-bottom: 0; }
+.rbars { list-style: none; padding: 0; margin: 0; max-width: 52rem; }
+.rbars li { display: grid; grid-template-columns: minmax(9rem, 16rem) 1fr; gap: 0.25rem 1rem; align-items: center; padding: 0.3rem 0; max-width: none; }
+.rbars a { color: var(--ink); text-decoration: none; font-size: 0.98rem; }
+.rbars a:hover { color: var(--blue); text-decoration: underline; }
+.track { display: flex; align-items: center; gap: 0.5rem; }
+.fill { display: block; }
+.track .n { font-size: 0.9rem; color: var(--muted); font-weight: 600; }
+@media (max-width: 36rem) { .rbars li { grid-template-columns: 1fr; } }
 
 .band { padding: 2.75rem 0 0.5rem; }
 .band + .band { border-top: 1px solid var(--rule); margin-top: 2.25rem; }
@@ -263,6 +267,27 @@ body.wide main { padding-top: 0; }
 .explore-grid { display: grid; gap: 2.5rem; }
 @media (min-width: 60rem) { body.narrow main > .explore-grid { max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .explore-grid h2 { font-size: 1.45rem; margin: 0 0 1rem; }
+
+/* The Rundown page */
+body.narrow main > .rundown { max-width: 52rem; }
+.rd-chart { margin: 0 0 1.5rem; }
+.rd-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0 0 1rem; font-size: 0.95rem; }
+.rd-filter span { color: var(--muted); margin-right: 0.3rem; }
+.rd-filter button { font: inherit; font-size: 0.92rem; padding: 0.3rem 0.8rem; border-radius: 999px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); cursor: pointer; }
+.rd-filter button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: var(--paper); }
+.rd-sec h2 { font-size: 1.35rem; margin: 2.25rem 0 0.5rem; padding-top: 1rem; border-top: 2px solid var(--ink); }
+.rd-sec .cnt { color: var(--muted); font-weight: 400; font-size: 1rem; margin-left: 0.3rem; }
+.rd-list { list-style: none; padding: 0; margin: 0; }
+.rd-list li { padding: 0.8rem 0; border-bottom: 1px solid var(--rule); max-width: 46rem; }
+.rd-meta { margin: 0 0 0.2rem; font-size: 0.88rem; color: var(--muted); }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 600; padding: 0.05rem 0.5rem; border-radius: 999px; margin-right: 0.5rem; }
+.tag.t-region { background: var(--s-region, #1d4f91); color: var(--s-region-ink, #fff); }
+.tag.t-pa { background: var(--s-pa, #3570b6); color: var(--s-pa-ink, #fff); }
+.tag.t-appalachia { background: var(--s-appalachia, #86b2e3); color: var(--s-appalachia-ink, #14212b); }
+.tag.t-nation { background: var(--s-nation, #c3d9f1); color: var(--s-nation-ink, #14212b); }
+.rd-t { font-weight: 600; font-size: 1.08rem; line-height: 1.35; color: var(--ink); text-decoration-color: var(--rule); }
+.rd-t:hover { color: var(--blue); }
+.rd-n { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.98rem; line-height: 1.5; }
 
 .foot { border-top: 1px solid var(--rule); margin-top: 2rem; padding: 1.75rem 0 3rem; color: var(--muted); font-size: 0.95rem; }
 .foot-brand { display: flex; align-items: center; gap: 0.6rem; color: var(--ink); }
