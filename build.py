@@ -745,8 +745,8 @@ def landing(edition, record, chart, reports, resources, rundown, up=""):
     hero = ('<section class="hero">\n<p class="edition">Edition ' + esc(m["number"]) + ", " + day_date(d) + "</p>\n"
             '<h1 class="hero-name" aria-label="NEPA Next"><span class="w1">NEPA</span><span class="w2">NEXT</span></h1>\n'
             '<p class="sub">A civic lab for Northeastern Pennsylvania.</p>\n'
-            '<p class="lede">Right now: a weekly record of the region\'s public decisions, a rundown of news and research, '
-            "reports, and resources for development. Updated every Friday.</p>\n</section>")
+            '<p class="lede">A weekly record of the region\'s public decisions, a rundown of news and research, reports, '
+            "and resources for development. Updated every Friday.</p>\n</section>")
 
     doors = []
     doors.append(door(rhref, "This week's record", len(items), "decisions and proposals, each with its sources",
