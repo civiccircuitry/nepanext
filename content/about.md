@@ -1,13 +1,14 @@
 title: About NEPA Next
 ---
-NEPA Next follows public decisions, and the developments behind them, in the ten counties of Northeastern Pennsylvania: Carbon, Columbia, Lackawanna, Luzerne, Monroe, Pike, Schuylkill, Susquehanna, Wayne and Wyoming. It publishes every Friday.
+NEPA Next is a civic lab for the ten counties of Northeastern Pennsylvania: Carbon, Columbia, Lackawanna, Luzerne, Monroe, Pike, Schuylkill, Susquehanna, Wayne and Wyoming. This site is where it starts. Its first work is following the region's public decisions, gathering the news and research behind them, and sharing models for development worth borrowing. It is updated every Friday.
 
 ## What each Friday brings
 
 1. **The record**: the week's public decisions, with a source for every item.
-2. **A chart of the week**, drawn from a public source, with its numbers in a table beneath it.
-3. **Reports at three scales**: the United States, Pennsylvania and the ten counties. A reading sets out what one source or body of evidence says and where its edges are. A piece, when there is one, is the editor's own argument and is marked as his.
-4. **Just development**: ordinances other places in the region have passed, public guidance, and the work of partner organizations such as ReImagine Appalachia, each credited and linked to its own pages.
+2. **The Rundown**: news, research and links from the region, the state, Appalachia and the nation, sorted by subject, each with a line on what its source reports. The Rundown points to what others report; unlike the record, it does not confirm each item itself.
+3. **A chart of the week**, drawn from a public source, with its numbers in a table beneath it.
+4. **Reports at three scales**: the United States, Pennsylvania and the ten counties. A reading sets out what one source or body of evidence says and where its edges are. A piece, when there is one, is the editor's own argument and is marked as his.
+5. **Just development**: ordinances other places in the region have passed, public guidance, and the work of partner organizations such as ReImagine Appalachia, each credited and linked to its own pages.
 
 ## What a record is
 

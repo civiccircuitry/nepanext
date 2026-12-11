@@ -35,7 +35,7 @@ import markdown
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(ROOT, "content")
 SITE_NAME = "NEPA Next"
-TAGLINE = "Public decisions in Northeastern Pennsylvania, every Friday"
+TAGLINE = "A civic lab for Northeastern Pennsylvania, updated every Friday"
 BASE_URL = "https://nepanext.com/"
 
 # The plain words readers see. Each has a short line for the top of its page.
@@ -355,70 +355,103 @@ def check_public(pages):
 
 # ---------------------------------------------------------------- pictures
 
-def tile_xy(col, row, cw, ch, gap):
-    return col * (cw + gap), row * (ch + gap)
+RUNDOWN_SUBJECTS = [
+    ("dc", "Data centers"),
+    ("energy", "Energy and power costs"),
+    ("land", "Land, water and mine lands"),
+    ("dev", "Development, housing and transit"),
+    ("gov", "Government and budgets"),
+    ("econ", "Jobs and the economy"),
+    ("health", "Health, services and democracy"),
+    ("data", "Research and data"),
+]
+RUNDOWN_SCALES = [("region", "Region"), ("pa", "Pennsylvania"), ("appalachia", "Appalachia"), ("nation", "Nation")]
+# Each scale's color, with the light value written into the page as a fallback, so a mark shows even
+# before the stylesheet loads. One blue, darkest nearest home.
+SCALE_FILL = {"region": "#1d4f91", "pa": "#3570b6", "appalachia": "#86b2e3", "nation": "#c3d9f1"}
+SCALE_INK = {"region": "#ffffff", "pa": "#ffffff", "appalachia": "#14212b", "nation": "#14212b"}
 
 
 def logo(size=40):
-    """The mark: the ten counties as tiles, as they sit on the map, and in the open corner, next."""
-    parts = []
-    for col, row in GRID.values():
-        x, y = tile_xy(col, row, 8.5, 8.5, 1.5)
-        parts.append('<rect x="' + str(x + 0.75) + '" y="' + str(y + 0.75) + '" width="8.5" height="8.5" rx="1.6"/>')
-    x, y = tile_xy(3, 3, 8.5, 8.5, 1.5)
+    """The mark: a blue tile with an N, and a small ochre dot after it, for next."""
     return ('<svg class="logo" width="' + str(size) + '" height="' + str(size) + '" viewBox="0 0 40 40" '
-            'aria-hidden="true" focusable="false"><g class="tiles">' + "".join(parts) + '</g><circle class="next" cx="' +
-            str(x + 5) + '" cy="' + str(y + 5) + '" r="3.6"/></svg>')
+            'aria-hidden="true" focusable="false"><rect class="lg-bg" width="40" height="40" rx="9" fill="#1d4f91"/>'
+            '<path class="lg-n" d="M11.5 29V11.5L26 29V11.5" fill="none" stroke="#ffffff" stroke-width="4.4" '
+            'stroke-linecap="round" stroke-linejoin="round"/><circle class="lg-dot" cx="32" cy="28.6" r="2.9" '
+            'fill="#e3a956"/></svg>')
 
 
-FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><style>rect{fill:#1d4f91}circle{fill:#b3741a}'
-           '@media (prefers-color-scheme: dark){rect{fill:#7fb2ec}circle{fill:#e3a956}}</style>' +
-           re.sub(r'<svg[^>]*>|</svg>|<g[^>]*>|</g>|class="[^"]*" ?', "", logo()) + "</svg>\n")
+FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" '
+           'fill="#1d4f91"/><path d="M11.5 29V11.5L26 29V11.5" fill="none" stroke="#ffffff" stroke-width="4.4" '
+           'stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="28.6" r="2.9" fill="#e3a956"/></svg>\n')
 
 
-def short_county(p):
-    return p.replace(" County", "")
+def scale_bar(counts, total, label):
+    """One horizontal bar split by scale, each part labeled with its count when there is room."""
+    segs = []
+    for key, name in RUNDOWN_SCALES:
+        n = counts.get(key, 0)
+        if not n:
+            continue
+        segs.append('<span class="seg s-' + key + '" style="flex:' + str(n) + ';background:var(--s-' + key + ',' +
+                    SCALE_FILL[key] + ');color:var(--s-' + key + '-ink,' + SCALE_INK[key] + ')" title="' + name + ': ' +
+                    str(n) + '">' + (str(n) if n / max(total, 1) >= 0.08 else "") + "</span>")
+    return '<span class="sbar" role="img" aria-label="' + esc(label) + '">' + "".join(segs) + "</span>"
 
 
-def tile_map(counts, statewide, up, label, ident):
-    """A schematic map of the ten counties, each tile shaded by how many items name it."""
-    cw, ch, gap = 112, 70, 6
-    w, h = 4 * cw + 3 * gap, 4 * ch + 3 * gap
-    out = ['<svg class="tilemap" viewBox="0 0 ' + str(w) + " " + str(h) + '" role="img" aria-labelledby="' + ident +
-           '-t"><title id="' + ident + '-t">' + esc(label) + "</title>"]
-    for county, (col, row) in GRID.items():
-        n = counts.get(county, 0)
-        x, y = tile_xy(col, row, cw, ch, gap)
-        shade = "t" + str(min(n, 3))
-        tip = county + ": " + (str(n) + (" item" if n == 1 else " items") if n else "nothing recorded")
-        tile = ('<rect class="' + shade + '" x="' + str(x) + '" y="' + str(y) + '" width="' + str(cw) + '" height="' +
-                str(ch) + '" rx="6"/><text class="tn ' + shade + '" x="' + str(x + 10) + '" y="' + str(y + 24) + '">' +
-                short_county(county) + '</text><text class="tc ' + shade + '" x="' + str(x + 10) + '" y="' + str(y + 56) +
-                '">' + (str(n) if n else "") + "</text>")
-        if n:
-            out.append('<a href="' + up + "places/" + slugify(county) + '.html"><title>' + tip + "</title>" + tile + "</a>")
-        else:
-            out.append("<g><title>" + tip + "</title>" + tile + "</g>")
-    x, y = tile_xy(3, 3, cw, ch, gap)
-    tip = "Statewide: " + str(statewide) + (" item" if statewide == 1 else " items")
-    out.append('<a href="' + up + 'places/pennsylvania.html"><title>' + tip + '</title><rect class="state" x="' + str(x) +
-               '" y="' + str(y) + '" width="' + str(cw) + '" height="' + str(ch) + '" rx="35"/><text class="tn st" x="' +
-               str(x + cw / 2) + '" y="' + str(y + 30) + '" text-anchor="middle">Statewide</text><text class="tc st" x="' +
-               str(x + cw / 2) + '" y="' + str(y + 56) + '" text-anchor="middle">' + str(statewide) + "</text></a>")
-    out.append("</svg>")
-    listed = [short_county(c) + " " + str(counts[c]) for c in COUNTIES if counts.get(c)]
-    alt = ('<p class="sr">' + esc(label) + ". " + ("; ".join(listed) + "; " if listed else "") + "statewide " +
-           str(statewide) + ". Every other county: none.</p>")
-    return "".join(out) + alt
+def scale_legend():
+    return ('<p class="slegend">' + "".join('<span><i style="background:var(--s-' + k + ',' + SCALE_FILL[k] + ')"></i>' + n +
+                                            "</span>" for k, n in RUNDOWN_SCALES) + "</p>")
 
 
-def scale_glyph(scale):
-    """Three rings, the region in the middle. The ring for this scale is filled."""
-    which = list(SCALES).index(scale)
-    rings = []
-    for i, r in enumerate((15, 10, 5)):
-        rings.append('<circle cx="16" cy="16" r="' + str(r) + '" class="' + ("on" if i == which else "off") + '"/>')
-    return '<svg class="scale" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">' + "".join(rings) + "</svg>"
+def rundown_bars(rd, up, link_prefix):
+    """Subjects down the side, each a bar split by scale, longest first."""
+    rows = []
+    biggest = max([sum(1 for i in rd["items"] if i["c"] == k) for k, _ in RUNDOWN_SUBJECTS] + [1])
+    for key, name in RUNDOWN_SUBJECTS:
+        mine = [i for i in rd["items"] if i["c"] == key]
+        if not mine:
+            continue
+        counts = {}
+        for i in mine:
+            counts[i["s"]] = counts.get(i["s"], 0) + 1
+        label = name + ": " + str(len(mine)) + " items, " + ", ".join(
+            n + " " + str(counts[k]) for k, n in RUNDOWN_SCALES if counts.get(k))
+        rows.append('<li><a href="' + up + link_prefix + "#" + key + '">' + esc(name) + '</a><span class="track"><span '
+                    'class="fill" style="width:' + str(round(100 * len(mine) / biggest, 1)) + '%">' +
+                    scale_bar(counts, len(mine), label) + '</span><span class="n">' + str(len(mine)) + "</span></span></li>")
+    return scale_legend() + '<ol class="rbars">' + "".join(rows) + "</ol>"
+
+
+def record_timeline(record):
+    """The days of a record's window as a line, with a dot on each day that has an item."""
+    year = int(record["meta"]["date"][:4])
+    days = []
+    for s in record["sections"]:
+        if s["kind"] != "item":
+            continue
+        m = re.match(r"(\d+)\s+([A-Za-z]{3})", s["when"])
+        if m:
+            mon = [x[:3] for x in MONTHS].index(m.group(2)) + 1
+            y = year - 1 if mon == 12 and as_date(record["meta"]["date"]).month == 1 else year
+            days.append((datetime.date(y, mon, int(m.group(1))), s["what"]))
+    if not days:
+        return ""
+    lo, hi = min(d for d, _ in days), max(d for d, _ in days)
+    lo = min(lo, as_date(record["meta"]["date"]) - datetime.timedelta(days=14))
+    hi = as_date(record["meta"]["date"])
+    span = max((hi - lo).days, 1)
+    w, x0, x1 = 240, 8, 232
+    out = ['<svg class="tl" viewBox="0 0 ' + str(w) + ' 44" role="img" aria-label="Dates of the record\'s items">',
+           '<line x1="' + str(x0) + '" x2="' + str(x1) + '" y1="18" y2="18" stroke="#c8d3dc" stroke-width="2" class="tl-line"/>']
+    for d, what in days:
+        x = x0 + (d - lo).days / span * (x1 - x0)
+        out.append('<circle cx="' + str(round(x, 1)) + '" cy="18" r="6" fill="#1d4f91" class="tl-dot"><title>' +
+                   str(d.day) + " " + MONTHS[d.month - 1][:3] + ": " + re.sub(r"<[^>]+>", "", what) + "</title></circle>")
+    out.append('<text x="' + str(x0) + '" y="40" class="tl-t" fill="#4d5b66">' + str(lo.day) + " " + MONTHS[lo.month - 1][:3] +
+               '</text><text x="' + str(x1) + '" y="40" text-anchor="end" class="tl-t" fill="#4d5b66">' + str(hi.day) + " " +
+               MONTHS[hi.month - 1][:3] + "</text></svg>")
+    return "".join(out)
 
 
 def nice(v, decimals):
@@ -454,30 +487,30 @@ def chart_signed_bars(c, ident, narrow=False):
         shown = sign + nice(v, decimals) + c.get("suffix", "")
         tip = d["label"] + ": " + shown + (" (" + d["note"] + ")" if d.get("note") else "")
         out.append("<g><title>" + esc(tip) + "</title>")
-        out.append('<rect class="hit" x="0" y="' + str(y) + '" width="' + str(w) + '" height="' + str(row) + '"/>')
+        out.append('<rect class="hit" fill="transparent" x="0" y="' + str(y) + '" width="' + str(w) + '" height="' + str(row) + '"/>')
         if narrow:
-            out.append('<text class="lab" x="0" y="' + str(y + 20) + '">' + esc(d["label"]) + "</text>")
+            out.append('<text class="lab" fill="#14212b" x="0" y="' + str(y + 20) + '">' + esc(d["label"]) + "</text>")
         else:
-            out.append('<text class="lab" x="' + str(label_w) + '" y="' + str(y + 25) + '" text-anchor="end">' +
+            out.append('<text class="lab" fill="#14212b" x="' + str(label_w) + '" y="' + str(y + 25) + '" text-anchor="end">' +
                        esc(d["label"]) + "</text>")
-        out.append('<rect class="bar ' + cls + '" x="' + str(round(min(zx, vx), 1)) + '" y="' + str(y + by) +
+        out.append('<rect fill="' + ('#1d5fa3' if v >= 0 else '#b0701a') + '" class="bar ' + cls + '" x="' + str(round(min(zx, vx), 1)) + '" y="' + str(y + by) +
                    '" width="' + str(round(max(abs(vx - zx), 1.5), 1)) + '" height="18" rx="3"/>')
         tx = vx + 7 if v >= 0 else zx + 7
-        out.append('<text class="val" x="' + str(round(tx, 1)) + '" y="' + str(y + by + 14) + '">' + esc(shown) +
+        out.append('<text class="val" fill="#14212b" x="' + str(round(tx, 1)) + '" y="' + str(y + by + 14) + '">' + esc(shown) +
                    "</text>")
         out.append("</g>")
     if narrow:
         for i in range(len(data)):
             y = top + i * row + by
-            out.append('<line class="zero" x1="' + str(round(zx, 1)) + '" x2="' + str(round(zx, 1)) + '" y1="' +
+            out.append('<line class="zero" stroke="#14212b" x1="' + str(round(zx, 1)) + '" x2="' + str(round(zx, 1)) + '" y1="' +
                        str(y - 4) + '" y2="' + str(y + 22) + '"/>')
     else:
-        out.append('<line class="zero" x1="' + str(round(zx, 1)) + '" x2="' + str(round(zx, 1)) + '" y1="' + str(top) +
+        out.append('<line class="zero" stroke="#14212b" x1="' + str(round(zx, 1)) + '" x2="' + str(round(zx, 1)) + '" y1="' + str(top) +
                    '" y2="' + str(top + row * len(data)) + '"/>')
     if narrow:
-        out.append('<text class="axis" x="0" y="' + str(h - 8) + '">' + esc(c.get("axis", "")) + "</text>")
+        out.append('<text class="axis" fill="#4d5b66" x="0" y="' + str(h - 8) + '">' + esc(c.get("axis", "")) + "</text>")
     else:
-        out.append('<text class="axis" x="' + str(round(zx, 1)) + '" y="' + str(h - 8) + '" text-anchor="middle">' +
+        out.append('<text class="axis" fill="#4d5b66" x="' + str(round(zx, 1)) + '" y="' + str(h - 8) + '" text-anchor="middle">' +
                    esc(c.get("axis", "")) + "</text>")
     out.append("</svg>")
     return "".join(out)
@@ -501,41 +534,41 @@ def chart_timeline(c, ident, narrow=False):
            '" role="img" aria-labelledby="' + ident + '-t"><title id="' + ident + '-t">' + esc(c["title"]) + ". " +
            esc(c["takeaway"]) + "</title>",
            '<defs><pattern id="' + ident + '-hatch" width="6" height="6" patternUnits="userSpaceOnUse" '
-           'patternTransform="rotate(45)"><rect width="6" height="6" class="hatch-bg"/><line x1="0" y1="0" x2="0" y2="6" '
-           'class="hatch"/></pattern></defs>']
+           'patternTransform="rotate(45)"><rect width="6" height="6" class="hatch-bg" fill="#f4f6f8"/><line x1="0" y1="0" x2="0" y2="6" '
+           'class="hatch" stroke="#1d5fa3" stroke-width="2.5"/></pattern></defs>']
     for g in c["grid"]:
-        out.append('<line class="grid" x1="' + str(left) + '" x2="' + str(w - right) + '" y1="' + str(round(sy(g), 1)) +
-                   '" y2="' + str(round(sy(g), 1)) + '"/><text class="axis" x="' + str(left - 8) + '" y="' +
+        out.append('<line class="grid" stroke="#d5dde3" x1="' + str(left) + '" x2="' + str(w - right) + '" y1="' + str(round(sy(g), 1)) +
+                   '" y2="' + str(round(sy(g), 1)) + '"/><text class="axis" fill="#4d5b66" x="' + str(left - 8) + '" y="' +
                    str(round(sy(g) + 5, 1)) + '" text-anchor="end">' + nice(g, 0) + "</text>")
-    out.append('<text class="axis" x="' + str(left - 8) + '" y="14" text-anchor="start">' + esc(c.get("axis", "")) +
+    out.append('<text class="axis" fill="#4d5b66" x="' + str(left - 8) + '" y="14" text-anchor="start">' + esc(c.get("axis", "")) +
                "</text>")
     bw = 18 if narrow else 26
     for p in pts:
         x = sx(p["year"])
         out.append("<g><title>" + esc(str(p["year"]) + ": " + p["label"] + " " + c.get("unit", "")) + "</title>")
-        out.append('<rect class="hit" x="' + str(round(x - 24, 1)) + '" y="' + str(top) + '" width="48" height="' +
+        out.append('<rect class="hit" fill="transparent" x="' + str(round(x - 24, 1)) + '" y="' + str(top) + '" width="48" height="' +
                    str(h - top - bottom) + '"/>')
-        out.append('<rect class="bar pos" x="' + str(round(x - bw / 2, 1)) + '" y="' + str(round(sy(p["value"]), 1)) +
+        out.append('<rect fill="#1d5fa3" class="bar pos" x="' + str(round(x - bw / 2, 1)) + '" y="' + str(round(sy(p["value"]), 1)) +
                    '" width="' + str(bw) + '" height="' + str(round(sy(0) - sy(p["value"]), 1)) + '" rx="3"/>')
-        out.append('<text class="val" x="' + str(round(x, 1)) + '" y="' + str(round(sy(p["value"]) - 8, 1)) +
+        out.append('<text class="val" fill="#14212b" x="' + str(round(x, 1)) + '" y="' + str(round(sy(p["value"]) - 8, 1)) +
                    '" text-anchor="middle">' + esc(p.get("short", p["label"]) if narrow else p["label"]) + "</text>")
-        out.append('<text class="axis" x="' + str(round(x, 1)) + '" y="' + str(h - bottom + 20) +
+        out.append('<text class="axis" fill="#4d5b66" x="' + str(round(x, 1)) + '" y="' + str(h - bottom + 20) +
                    '" text-anchor="middle">' + str(p["year"]) + "</text></g>")
     if rng:
         x = sx(rng["year"])
         out.append("<g><title>" + esc(str(rng["year"]) + ": " + rng["label"] + " " + c.get("unit", "")) + "</title>")
-        out.append('<rect class="hit" x="' + str(round(x - 24, 1)) + '" y="' + str(top) + '" width="48" height="' +
+        out.append('<rect class="hit" fill="transparent" x="' + str(round(x - 24, 1)) + '" y="' + str(top) + '" width="48" height="' +
                    str(h - top - bottom) + '"/>')
-        out.append('<rect class="range" fill="url(#' + ident + '-hatch)" x="' + str(round(x - bw / 2, 1)) + '" y="' +
+        out.append('<rect class="range" stroke="#1d5fa3" stroke-width="2" fill="url(#' + ident + '-hatch)" x="' + str(round(x - bw / 2, 1)) + '" y="' +
                    str(round(sy(rng["high"]), 1)) + '" width="' + str(bw) + '" height="' +
                    str(round(sy(rng["low"]) - sy(rng["high"]), 1)) + '" rx="3"/>')
-        out.append('<text class="val" x="' + str(round(x - bw / 2 - 8, 1)) + '" y="' + str(round(sy(rng["high"]) + 12, 1)) +
-                   '" text-anchor="end">' + nice(rng["high"], 0) + '</text><text class="val" x="' +
+        out.append('<text class="val" fill="#14212b" x="' + str(round(x - bw / 2 - 8, 1)) + '" y="' + str(round(sy(rng["high"]) + 12, 1)) +
+                   '" text-anchor="end">' + nice(rng["high"], 0) + '</text><text class="val" fill="#14212b" x="' +
                    str(round(x - bw / 2 - 8, 1)) + '" y="' + str(round(sy(rng["low"]) + 4, 1)) + '" text-anchor="end">' +
                    nice(rng["low"], 0) + "</text>")
-        out.append('<text class="axis" x="' + str(round(x, 1)) + '" y="' + str(h - bottom + 20) +
+        out.append('<text class="axis" fill="#4d5b66" x="' + str(round(x, 1)) + '" y="' + str(h - bottom + 20) +
                    '" text-anchor="middle">' + str(rng["year"]) + "</text></g>")
-    out.append('<line class="zero" x1="' + str(left) + '" x2="' + str(w - right) + '" y1="' + str(round(sy(0), 1)) +
+    out.append('<line class="zero" stroke="#14212b" x1="' + str(left) + '" x2="' + str(w - right) + '" y1="' + str(round(sy(0), 1)) +
                '" y2="' + str(round(sy(0), 1)) + '"/>')
     out.append("</svg>")
     return "".join(out)
@@ -561,9 +594,13 @@ def chart_figure(c, up, heading="h2", link=True):
 
 # ---------------------------------------------------------------- pages
 
-NAV = [("records/index.html", "Records", "records"), ("reports/index.html", "Reports", "reports"),
-       ("charts/index.html", "Charts", "charts"), ("development/index.html", "Just development", "development"),
-       ("explore.html", "Explore", "explore"), ("about.html", "About", "about")]
+NAV = [("records/index.html", "Record", "records"), ("rundown/index.html", "The Rundown", "rundown"),
+       ("reports/index.html", "Reports", "reports"), ("charts/index.html", "Charts", "charts"),
+       ("development/index.html", "Just development", "development"), ("explore.html", "Explore", "explore"),
+       ("about.html", "About", "about")]
+
+
+STYLE_VERSION = hashlib.sha256(open(os.path.join(ROOT, "style.css"), "rb").read()).hexdigest()[:10]
 
 
 def page(rel, title, body, current="", description="", notes=False, wide=False):
@@ -594,7 +631,7 @@ def page(rel, title, body, current="", description="", notes=False, wide=False):
 <meta property="og:url" content=\"""" + canonical + """\">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href=\"""" + up + """favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href=\"""" + up + """style.css">
+<link rel="stylesheet" href=\"""" + up + """style.css?v=""" + STYLE_VERSION + """">
 <link rel="alternate" type="application/atom+xml" title="NEPA Next" href=\"""" + up + """feed.xml">
 </head>
 <body class=\"""" + ("wide" if wide else "narrow") + """\">
@@ -608,7 +645,7 @@ def page(rel, title, body, current="", description="", notes=False, wide=False):
 </main>
 <footer class="foot">
   <div class="foot-in">
-  <p class="foot-brand">""" + logo(28) + """<span>NEPA Next publishes every Friday. """ + TAGLINE.split(",")[0] + """, with a source for every item.</span></p>
+  <p class="foot-brand">""" + logo(28) + """<span>NEPA Next is a civic lab for Northeastern Pennsylvania. New every Friday, with a source for every item.</span></p>
   <p>Follow by <a href=\"""" + up + """feed.xml">feed</a>. See <a href=\"""" + up + """editions/index.html">past editions</a>.
   Mistakes are corrected in place and listed on the <a href=\"""" + up + """corrections.html">corrections</a> page.
   Maps and figures for the region are at <a href="https://nepadata.com">NEPA Data</a>.</p>
@@ -664,8 +701,7 @@ def record_html(r, up):
 
 def report_html(r, charts, up):
     m = r["meta"]
-    out = ['<article class="prose report">', '<p class="kicker">' + scale_glyph(m["scale"]) + "<span>" + esc(m["kind"]) +
-           ", " + esc(m["scale"]) + "</span></p>", "<h1>" + esc(m["title"]) + "</h1>",
+    out = ['<article class="prose report">', '<p class="kicker">' + esc(m["kind"]) + ", " + esc(m["scale"]) + "</p>", "<h1>" + esc(m["title"]) + "</h1>",
            '<p class="dek">' + esc(m["summary"]) + "</p>",
            '<p class="byline">' + ("By the editor, " if m["kind"] == "Piece" else "") + long_date(m["date"]) + ".</p>"]
     if m.get("chart"):
@@ -693,53 +729,55 @@ def resource_item(r, up):
             filed_line(r["topics"], r["places"], up) + "</li>")
 
 
-def counts_for(records):
-    counts = {c: 0 for c in COUNTIES}
-    statewide = 0
-    for r in records:
-        for s in r["sections"]:
-            if s["kind"] != "item":
-                continue
-            for p in s["places"]:
-                if p in counts:
-                    counts[p] += 1
-                elif p == "Pennsylvania":
-                    statewide += 1
-    return counts, statewide
+def door(href, title, number, unit, visual, extra=""):
+    return ('<li class="door"><a href="' + href + '"><span class="d-title">' + title + '</span><span class="d-num">' +
+            str(number) + '</span><span class="d-unit">' + unit + '</span><span class="d-vis">' + visual + "</span>" +
+            extra + "</a></li>")
 
 
-def landing(edition, record, chart, reports, resources, records, up=""):
+def landing(edition, record, chart, reports, resources, rundown, up=""):
     m = edition["meta"]
     d = as_date(m["date"])
     nxt = d + datetime.timedelta(days=7)
     items = [s for s in record["sections"] if s["kind"] == "item"]
-    still = [s for s in record["sections"] if s["kind"] == "section" and s["title"].lower() == "still open"]
-    counts, statewide = counts_for([record])
     rhref = "records/" + record["slug"] + ".html"
 
-    hero = ('<section class="hero">\n<div class="hero-text">\n<p class="edition">Edition ' + esc(m["number"]) + ", " +
-            day_date(d) + '</p>\n<h1>What the region decided this week, and what is still open.</h1>\n<p class="lede">' +
-            "NEPA Next follows public decisions in the ten counties of Northeastern Pennsylvania and the state choices "
-            "that reach them. Every Friday: the week's record, with a source for every item, a chart, reports at three "
-            'scales, and models for development that others in the region have tried.</p>\n<p class="actions">'
-            '<a class="btn" href="' + rhref + '">Read this week\'s record</a><a class="btn quiet" href="feed.xml">'
-            "Follow by feed</a></p>\n</div>\n<div class=\"hero-map\">\n" +
-            tile_map(counts, statewide, up, "Where this week's items are", "hero") +
-            '\n<p class="map-note">Each tile is a county, placed roughly where it lies; the brighter the tile, the more items in '
-            "this week's record. The count follows the sources read, not how much happened.</p>\n</div>\n</section>")
+    hero = ('<section class="hero">\n<p class="edition">Edition ' + esc(m["number"]) + ", " + day_date(d) + "</p>\n"
+            "<h1>A civic lab for Northeastern Pennsylvania.</h1>\n"
+            '<p class="lede">It starts with the region\'s public decisions, the news and research behind them, and models '
+            "worth borrowing. New every Friday.</p>\n</section>")
 
-    rows = ""
-    for s in items:
-        tops = ", ".join(esc(t) for t in s["topics"])
-        rows += ('<li><span class="when">' + s["when"] + '</span><span><a href="' + rhref + "#" + s["slug"] + '">' +
-                 s["what"] + "</a>" + ('<span class="from">' + tops + "</span>" if tops else "") + "</span></li>")
-    week = ('<section class="band week">\n<div class="week-main">\n<h2 class="band-h"><a href="' + rhref + '">' +
-            esc(record["meta"]["title"]) + '</a></h2>\n<ol class="glance index">' + rows + "</ol>\n" +
-            '<p class="more"><a href="' + rhref + '">The whole record, with sources</a></p>\n</div>\n')
-    if still:
-        week += ('<aside class="waiting" aria-labelledby="waiting-h"><h2 id="waiting-h">Waiting on</h2>\n' +
-                 md(still[0]["text"]) + "</aside>\n")
-    week += "</section>"
+    doors = []
+    doors.append(door(rhref, "This week's record", len(items), "decisions and proposals, each with its sources",
+                      record_timeline(record)))
+    if rundown:
+        totals = {}
+        for i in rundown["items"]:
+            totals[i["s"]] = totals.get(i["s"], 0) + 1
+        doors.append(door("rundown/index.html", "The Rundown", len(rundown["items"]), "news and research links, by subject",
+                          scale_bar(totals, len(rundown["items"]), "Links by scale") + scale_legend()))
+    latest = []
+    for scale in SCALES:
+        r = next((r for r in reports if r["meta"]["scale"] == scale), None)
+        if r:
+            latest.append('<span class="d-line"><b>1</b> ' + esc(scale) + "</span>")
+    doors.append(door("reports/index.html", "Reports", len(reports), "readings, at three scales", "".join(latest)))
+    types = {}
+    for r in resources:
+        types[r["meta"]["type"]] = types.get(r["meta"]["type"], 0) + 1
+    doors.append(door("development/index.html", "Just development", len(resources), "models, guides and partners' work",
+                      "".join('<span class="d-line"><b>' + str(n) + "</b> " + esc(t if t != "From the network" else
+                                                                                   "from partners") + "</span>"
+                              for t, n in types.items())))
+    door_band = '<ul class="doors">' + "".join(doors) + "</ul>"
+
+    chart_band = ('<section class="band cotw" aria-labelledby="cotw-h">\n<h2 class="band-h" id="cotw-h"><a href="charts/'
+                  'index.html">Chart of the week</a></h2>\n' + chart_figure(chart, up, "h3") + "\n</section>")
+
+    rd_band = ""
+    if rundown:
+        rd_band = ('<section class="band" aria-labelledby="rd-h">\n<h2 class="band-h" id="rd-h"><a href="rundown/index.html">'
+                   "The Rundown, by subject</a></h2>\n" + rundown_bars(rundown, up, "rundown/index.html") + "\n</section>")
 
     figs = ""
     if edition["figures"]:
@@ -748,49 +786,74 @@ def landing(edition, record, chart, reports, resources, records, up=""):
         figs = ('<section class="band numbers" aria-labelledby="numbers-h">\n<h2 class="band-h" id="numbers-h">The week '
                 'in numbers</h2>\n<ol class="figs">' + cells + "</ol>\n</section>")
 
-    chart_band = ('<section class="band cotw" aria-labelledby="cotw-h">\n<h2 class="band-h" id="cotw-h">Chart of the '
-                  'week</h2>\n' + chart_figure(chart, up, "h3") + "\n</section>")
+    coda = '<p class="next-ed">Next edition: ' + day_date(nxt) + ". " + '<a href="feed.xml">Follow by feed</a>.</p>'
+    return "\n".join([hero, door_band, chart_band, rd_band, figs, coda])
 
-    cols = ""
-    for scale, line in SCALES.items():
-        latest = next((r for r in reports if r["meta"]["scale"] == scale), None)
-        cols += '<li class="scale-col">' + scale_glyph(scale) + "<h3>" + esc(scale) + "</h3>"
-        if latest:
-            cols += ('<p class="rep"><a href="reports/' + latest["slug"] + '.html">' + esc(latest["meta"]["title"]) +
-                     '</a></p><p class="sum">' + esc(latest["meta"]["summary"]) + "</p>")
-        else:
-            cols += '<p class="sum">' + esc(line) + "</p>"
-        cols += "</li>"
-    scales = ('<section class="band scales" aria-labelledby="scales-h">\n<h2 class="band-h" id="scales-h"><a href="'
-              'reports/index.html">Reports at three scales</a></h2>\n<p class="band-intro">The same questions, asked of '
-              "the country, the state and the ten counties.</p>\n<ol class=\"scale-cols\">" + cols + "</ol>\n</section>")
 
-    picks = "".join('<li><p class="res-type">' + esc(r["meta"]["type"] if r["meta"]["type"] != "From the network" else
-                                                       "From " + r["meta"]["org"]) +
-                    '</p><a href="' + esc(r["meta"]["link"]) + '">' + esc(r["meta"]["title"]) + "</a></li>"
-                    for r in resources[:4])
-    dev = ('<section class="band dev" aria-labelledby="dev-h">\n<h2 class="band-h" id="dev-h"><a href="development/'
-           'index.html">Just development</a></h2>\n<p class="band-intro">Ordinances, guides and partners\' work for '
-           "development that leaves the people who live here better off.</p>\n<ul class=\"dev-list\">" + picks +
-           '</ul>\n<p class="more"><a href="development/index.html">Every model and resource</a></p>\n</section>')
+def load_rundowns():
+    folder = os.path.join(CONTENT, "rundown")
+    out = []
+    if not os.path.isdir(folder):
+        return out
+    keys = dict(RUNDOWN_SUBJECTS)
+    scales = dict(RUNDOWN_SCALES)
+    for name in sorted(os.listdir(folder), reverse=True):
+        if not name.endswith(".json"):
+            continue
+        rd = json.load(open(os.path.join(folder, name), encoding="utf-8"))
+        rd["slug"] = name[:-5]
+        for n, i in enumerate(rd["items"]):
+            for k in ("c", "s", "d", "o", "t", "u", "n"):
+                if not i.get(k):
+                    sys.exit("Rundown " + name + ", item " + str(n + 1) + ": no '" + k + "'.")
+            if i["c"] not in keys:
+                sys.exit("Rundown " + name + ", item " + str(n + 1) + ": subject must be one of " + ", ".join(keys))
+            if i["s"] not in scales:
+                sys.exit("Rundown " + name + ", item " + str(n + 1) + ": scale must be one of " + ", ".join(scales))
+            if not i["u"].startswith("https://"):
+                sys.exit("Rundown " + name + ", item " + str(n + 1) + ": the link must start with https://")
+        out.append(rd)
+    return out
 
-    by_topic = {}
-    for r in records:
-        for s in r["sections"]:
-            if s["kind"] == "item":
-                for t in s["topics"]:
-                    by_topic[t] = by_topic.get(t, 0) + 1
-    for r in reports:
-        for t in r["topics"]:
-            by_topic[t] = by_topic.get(t, 0) + 1
-    chips = "".join('<li><a href="' + topic_href(t, up) + '">' + esc(t) + " <span>" + str(by_topic[t]) + "</span></a></li>"
-                    for t in TOPICS if by_topic.get(t))
-    explore = ('<section class="band explore-band" aria-labelledby="explore-h">\n<h2 class="band-h" id="explore-h">'
-               '<a href="explore.html">Follow a subject</a></h2>\n<ul class="chips">' + chips + "</ul>\n</section>")
 
-    coda = ('<p class="next-ed">The next edition is due ' + day_date(nxt) + ". " + (md(edition["text"])[3:-4] if
-            edition["text"] else "") + "</p>")
-    return "\n".join([hero, week, figs, chart_band, scales, dev, explore, coda])
+def rundown_html(rd, up, rundowns, by_slug):
+    scales = dict(RUNDOWN_SCALES)
+    out = ['<p class="kicker">' + esc(rd["window"]) + "</p>", "<h1>The Rundown</h1>",
+           '<p class="intro">News, research and links from the region, the state, Appalachia and the nation, sorted by '
+           "subject. Each link goes to its source; the line under it says what that source reports.</p>"]
+    out.append('<div class="rd-chart">' + rundown_bars(rd, "", "") + "</div>")
+    out.append('<p class="rd-filter" hidden><span>Show</span><button type="button" data-f="all" aria-pressed="true">All'
+               "</button>" + "".join('<button type="button" data-f="' + k + '" aria-pressed="false">' + n + "</button>"
+                                     for k, n in RUNDOWN_SCALES) + "</p>")
+    for key, name in RUNDOWN_SUBJECTS:
+        mine = sorted([i for i in rd["items"] if i["c"] == key],
+                      key=lambda i: ([k for k, _ in RUNDOWN_SCALES].index(i["s"]), i["d"]), reverse=False)
+        if not mine:
+            continue
+        mine.sort(key=lambda i: i["d"], reverse=True)
+        mine.sort(key=lambda i: [k for k, _ in RUNDOWN_SCALES].index(i["s"]))
+        rows = []
+        for i in mine:
+            d = as_date(i["d"])
+            rows.append('<li data-s="' + i["s"] + '"><p class="rd-meta"><span class="tag t-' + i["s"] + '">' +
+                        scales[i["s"]] + "</span>" + str(d.day) + " " + MONTHS[d.month - 1][:3] + ", " + esc(i["o"]) +
+                        '</p><a class="rd-t" href="' + esc(i["u"]) + '">' + esc(i["t"]) + '</a><p class="rd-n">' +
+                        esc(i["n"]) + "</p></li>")
+        out.append('<section class="rd-sec" id="' + key + '"><h2>' + esc(name) + ' <span class="cnt">' + str(len(mine)) +
+                   '</span></h2><ul class="rd-list">' + "".join(rows) + "</ul></section>")
+    older = [r for r in rundowns if r["slug"] != rd["slug"]]
+    if older:
+        out.append('<p class="more">Earlier weeks: ' + ", ".join('<a href="' + r["slug"] + '.html">' + esc(r["window"]) +
+                                                                "</a>" for r in older) + ".</p>")
+    out.append("<script>(function(){var f=document.querySelector('.rd-filter');if(!f)return;f.hidden=false;"
+               "f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;"
+               "var v=b.getAttribute('data-f');f.querySelectorAll('button').forEach(function(x){"
+               "x.setAttribute('aria-pressed',x===b?'true':'false')});"
+               "document.querySelectorAll('.rd-list li').forEach(function(li){"
+               "li.hidden=!(v==='all'||li.getAttribute('data-s')===v)});"
+               "document.querySelectorAll('.rd-sec').forEach(function(sec){"
+               "sec.hidden=!sec.querySelector('li:not([hidden])')})})})();</script>")
+    return '<div class="rundown">' + "\n".join(out) + "</div>"
 
 
 def build():
@@ -815,8 +878,19 @@ def build():
         pages[rel] = page(rel, title, body, current, description, has_notes, wide)
 
     ed = editions[0]
+    rundowns = load_rundowns()
     put("index.html", SITE_NAME, landing(ed, by_slug[ed["meta"]["record"]], charts[ed["meta"]["chart"]], reports,
-                                         resources, records), "", ed["meta"]["summary"], wide=True)
+                                         resources, rundowns[0] if rundowns else None), "", ed["meta"]["summary"],
+        wide=True)
+
+    # the rundown: the newest at rundown/index.html, every week at its own address
+    for n, rd in enumerate(rundowns):
+        body = rundown_html(rd, "../", rundowns, by_slug)
+        put("rundown/" + rd["slug"] + ".html", "The Rundown, " + rd["window"], body, "rundown",
+            "News, research and links for " + rd["window"] + ", by subject and scale.")
+        if n == 0:
+            put("rundown/index.html", "The Rundown", body, "rundown",
+                "News, research and links for the week, by subject and scale.")
 
     # editions
     erows = ""
@@ -844,8 +918,7 @@ def build():
     groups = ""
     for scale, line in SCALES.items():
         mine = [r for r in reports if r["meta"]["scale"] == scale]
-        groups += ('<section class="scale-group"><h2>' + scale_glyph(scale) + "<span>" + esc(scale) + '</span></h2><p class='
-                   '"intro">' + esc(line) + "</p>")
+        groups += ('<section class="scale-group"><h2>' + esc(scale) + '</h2><p class="intro">' + esc(line) + "</p>")
         if mine:
             groups += '<ol class="archive">' + "".join(
                 '<li><a href="' + r["slug"] + '.html">' + esc(r["meta"]["title"]) + "</a><p>" + esc(r["meta"]["kind"]) +
@@ -950,12 +1023,11 @@ def build():
                 "</p><h1>" + p + '</h1>\n<p class="intro">' + intro + "</p>\n" + index_list(by_place[p], "../"),
                 "explore", intro)
 
-    counts, statewide = counts_for(records)
+    clinks = "".join('<li><a href="' + place_href(p, "") + '">' + esc(p) + " <span>" + str(len(by_place[p])) +
+                     "</span></a></li>" for p in PLACES if by_place[p])
     explore = ('<h1>Explore</h1>\n<p class="intro">Follow one subject or one county across every week.</p>\n'
-               '<div class="explore-grid"><section><h2><a href="places/index.html">Counties</a></h2>' +
-               tile_map(counts, statewide, "", "Items in every record so far, by county", "all") +
-               '<p class="map-note">Every record so far. Darker tiles have more items; select a tile to see them.</p>'
-               '</section><section><h2><a href="topics/index.html">Topics</a></h2><ul class="chips">' +
+               '<div class="explore-grid"><section><h2><a href="places/index.html">Counties</a></h2><ul class="chips">' +
+               clinks + '</ul></section><section><h2><a href="topics/index.html">Topics</a></h2><ul class="chips">' +
                "".join('<li><a href="' + topic_href(t, "") + '">' + esc(t) + " <span>" + str(len(by_topic[t])) +
                        "</span></a></li>" for t in used_topics) + "</ul></section></div>")
     put("explore.html", "Explore", explore, "explore", "Follow a subject or a county across every week.")
