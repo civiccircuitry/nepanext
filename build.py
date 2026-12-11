@@ -366,23 +366,6 @@ SCALE_FILL = {"region": "#1d4f91", "pa": "#3570b6", "appalachia": "#86b2e3", "na
 SCALE_INK = {"region": "#ffffff", "pa": "#ffffff", "appalachia": "#14212b", "nation": "#14212b"}
 
 
-STEP_PATH = "M8.5 30.5H16.5V22.5H24.5V14.5H30"
-
-
-def logo(size=40):
-    """The mark: a blue tile with two white steps rising, and an ochre dot on the top step, for next."""
-    return ('<svg class="logo" width="' + str(size) + '" height="' + str(size) + '" viewBox="0 0 40 40" '
-            'aria-hidden="true" focusable="false"><rect class="lg-bg" width="40" height="40" rx="9" fill="#1d4f91"/>'
-            '<path class="lg-steps" d="' + STEP_PATH + '" fill="none" stroke="#ffffff" stroke-width="3.6" '
-            'stroke-linecap="round" stroke-linejoin="round"/><circle class="lg-dot" cx="31" cy="14.5" r="3.4" '
-            'fill="#e3a956"/></svg>')
-
-
-FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" '
-           'fill="#1d4f91"/><path d="' + STEP_PATH + '" fill="none" stroke="#ffffff" stroke-width="3.6" '
-           'stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="14.5" r="3.4" fill="#e3a956"/></svg>\n')
-
-
 WORDMARK = '<span class="word"><span class="w1">NEPA</span><span class="w2">NEXT</span></span>'
 
 
@@ -630,14 +613,13 @@ def page(rel, title, body, current="", description="", notes=False, wide=False):
 <meta property="og:description" content=\"""" + desc + """\">
 <meta property="og:url" content=\"""" + canonical + """\">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href=\"""" + up + """favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href=\"""" + up + """style.css?v=""" + STYLE_VERSION + """">
 <link rel="alternate" type="application/atom+xml" title="NEPA Next" href=\"""" + up + """feed.xml">
 </head>
 <body class=\"""" + ("wide" if wide else "narrow") + """\">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="mast">
-  <a class="brand" href=\"""" + up + """index.html" aria-label="NEPA Next, home">""" + logo() + WORDMARK + """</a>
+  <a class="brand" href=\"""" + up + """index.html" aria-label="NEPA Next, home">""" + WORDMARK + """</a>
   <nav aria-label="Site">""" + links + """</nav>
 </header>
 <main id="main">
@@ -645,7 +627,7 @@ def page(rel, title, body, current="", description="", notes=False, wide=False):
 </main>
 <footer class="foot">
   <div class="foot-in">
-  <p class="foot-brand">""" + logo(28) + """<span>NEPA Next is a civic lab for Northeastern Pennsylvania. This site is its home base, updated every Friday.</span></p>
+  <p class="foot-brand"><span>NEPA Next is a civic lab for Northeastern Pennsylvania. This site is its home base, updated every Friday.</span></p>
   <p>Follow by <a href=\"""" + up + """feed.xml">feed</a>. See <a href=\"""" + up + """editions/index.html">past editions</a>.
   Mistakes are corrected in place and listed on the <a href=\"""" + up + """corrections.html">corrections</a> page.
   Open data and maps for the region are at <a href="https://nepadata.com">NEPA Data</a>, a NEPA Next project.</p>
@@ -1087,7 +1069,6 @@ def build():
                          "\"/>\n<link rel=\"self\" href=\"" + BASE_URL + "feed.xml\"/>\n<id>" + BASE_URL + "</id>\n<updated>" +
                          feed_items[0][0] + "T12:00:00Z</updated>\n<author><name>" + SITE_NAME + "</name></author>\n" +
                          entries + "</feed>\n")
-    pages["favicon.svg"] = FAVICON
 
     problems = check_public(pages)
     if problems:
