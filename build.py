@@ -35,7 +35,7 @@ import markdown
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(ROOT, "content")
 SITE_NAME = "NEPA Next"
-TAGLINE = "The home base of the NEPA Next project for Northeastern Pennsylvania"
+TAGLINE = "A civic lab for Northeastern Pennsylvania, updated every Friday"
 BASE_URL = "https://nepanext.com/"
 
 # The plain words readers see. Each has a short line for the top of its page.
@@ -645,7 +645,7 @@ def page(rel, title, body, current="", description="", notes=False, wide=False):
 </main>
 <footer class="foot">
   <div class="foot-in">
-  <p class="foot-brand">""" + logo(28) + """<span>NEPA Next is a project for Northeastern Pennsylvania. This site is its home base, updated every Friday.</span></p>
+  <p class="foot-brand">""" + logo(28) + """<span>NEPA Next is a civic lab for Northeastern Pennsylvania. This site is its home base, updated every Friday.</span></p>
   <p>Follow by <a href=\"""" + up + """feed.xml">feed</a>. See <a href=\"""" + up + """editions/index.html">past editions</a>.
   Mistakes are corrected in place and listed on the <a href=\"""" + up + """corrections.html">corrections</a> page.
   Maps and figures for the region are at <a href="https://nepadata.com">NEPA Data</a>.</p>
@@ -744,8 +744,9 @@ def landing(edition, record, chart, reports, resources, rundown, up=""):
 
     hero = ('<section class="hero">\n<p class="edition">Edition ' + esc(m["number"]) + ", " + day_date(d) + "</p>\n"
             '<h1 class="hero-name" aria-label="NEPA Next"><span class="w1">NEPA</span><span class="w2">NEXT</span></h1>\n'
-            '<p class="lede">The home base of the NEPA Next project for Northeastern Pennsylvania. Updated every '
-            "Friday.</p>\n</section>")
+            '<p class="sub">A civic lab for Northeastern Pennsylvania.</p>\n'
+            '<p class="lede">Right now: a weekly record of the region\'s public decisions, a rundown of news and research, '
+            "reports, and resources for development. Updated every Friday.</p>\n</section>")
 
     doors = []
     doors.append(door(rhref, "This week's record", len(items), "decisions and proposals, each with its sources",

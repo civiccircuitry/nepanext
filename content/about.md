@@ -1,6 +1,6 @@
 title: About NEPA Next
 ---
-NEPA Next is a project for the ten counties of Northeastern Pennsylvania: Carbon, Columbia, Lackawanna, Luzerne, Monroe, Pike, Schuylkill, Susquehanna, Wayne and Wyoming. This site is its home base, updated every Friday. The work starts here with what is below, and grows from it.
+NEPA Next is a civic lab for the ten counties of Northeastern Pennsylvania: Carbon, Columbia, Lackawanna, Luzerne, Monroe, Pike, Schuylkill, Susquehanna, Wayne and Wyoming. This site is its home base, updated every Friday.
 
 ## What each Friday brings
 
