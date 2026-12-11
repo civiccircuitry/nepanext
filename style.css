@@ -79,6 +79,22 @@ p, li { max-width: 40rem; }
 
 .stamp { margin-top: 3rem; color: var(--muted); font-size: 0.95rem; }
 
+/* Under each item: what it is filed under and where. Quiet, so it never competes with the record. */
+.filed { margin: 0.9rem 0 0; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+.filed a { color: var(--muted); text-decoration-color: var(--rule); }
+.filed a:hover { color: var(--river); text-decoration-color: currentColor; }
+
+/* Topic and county pages: the same line of dates, each headline with the week it came from. */
+.intro { color: var(--muted); max-width: 40rem; margin: -0.5rem 0 2rem; }
+.glance.index li { grid-template-columns: 4.5rem 1fr; align-items: start; padding: 0.55rem 0; }
+.glance.index a { font-weight: 600; }
+.glance.index .from { display: block; color: var(--muted); font-size: 0.95rem; margin-top: 0.15rem; }
+.archive .none { font-size: 1.3rem; font-weight: 600; color: var(--muted); }
+.archive.compact li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; padding: 0.8rem 0; }
+.archive.compact a, .archive.compact .none { font-size: 1.15rem; }
+.archive.compact p { margin: 0; font-size: 0.95rem; }
+.byline { color: var(--muted); font-style: italic; margin: -0.75rem 0 2rem; }
+
 .archive { list-style: none; padding: 0; margin: 0; }
 .archive li { padding: 1.25rem 0; border-top: 1px solid var(--rule); }
 .archive a { font-size: 1.3rem; font-weight: 600; }
@@ -90,6 +106,12 @@ p, li { max-width: 40rem; }
 
 @media (max-width: 30rem) {
   body { font-size: 1.0625rem; }
-  .glance li { grid-template-columns: 4rem 1fr; gap: 0.5rem; }
+  .glance li, .glance.index li { grid-template-columns: 4rem 1fr; gap: 0.5rem; }
+}
+@media print {
+  nav, .skip, .glance:not(.index) { display: none; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  a { color: #000; }
+  .record a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
