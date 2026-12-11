@@ -648,7 +648,7 @@ def page(rel, title, body, current="", description="", notes=False, wide=False):
   <p class="foot-brand">""" + logo(28) + """<span>NEPA Next is a civic lab for Northeastern Pennsylvania. This site is its home base, updated every Friday.</span></p>
   <p>Follow by <a href=\"""" + up + """feed.xml">feed</a>. See <a href=\"""" + up + """editions/index.html">past editions</a>.
   Mistakes are corrected in place and listed on the <a href=\"""" + up + """corrections.html">corrections</a> page.
-  Maps and figures for the region are at <a href="https://nepadata.com">NEPA Data</a>.</p>
+  Open data and maps for the region are at <a href="https://nepadata.com">NEPA Data</a>, a NEPA Next project.</p>
   </div>
 </footer>
 </body>
@@ -771,6 +771,10 @@ def landing(edition, record, chart, reports, resources, rundown, up=""):
                                                                                    "from partners") + "</span>"
                               for t, n in types.items())))
     door_band = '<ul class="doors">' + "".join(doors) + "</ul>"
+    data_band = ('<section class="nd" aria-labelledby="nd-h">\n<div class="nd-text"><p class="nd-kicker">A NEPA Next project'
+                 '</p>\n<h2 id="nd-h">NEPA Data</h2>\n<p>Open data, maps and plain readings for the ten counties of '
+                 "Northeastern Pennsylvania: the region, work, living, and the datasets behind them.</p>\n"
+                 '</div>\n<p class="nd-go"><a class="btn-nd" href="https://nepadata.com">Open NEPA Data</a></p>\n</section>')
 
     chart_band = ('<section class="band cotw" aria-labelledby="cotw-h">\n<h2 class="band-h" id="cotw-h"><a href="charts/'
                   'index.html">Chart of the week</a></h2>\n' + chart_figure(chart, up, "h3") + "\n</section>")
@@ -788,7 +792,7 @@ def landing(edition, record, chart, reports, resources, rundown, up=""):
                 'in numbers</h2>\n<ol class="figs">' + cells + "</ol>\n</section>")
 
     coda = '<p class="next-ed">Next edition: ' + day_date(nxt) + ". " + '<a href="feed.xml">Follow by feed</a>.</p>'
-    return "\n".join([hero, door_band, chart_band, rd_band, figs, coda])
+    return "\n".join([hero, door_band, data_band, chart_band, rd_band, figs, coda])
 
 
 def load_rundowns():

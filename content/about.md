@@ -39,4 +39,4 @@ When a record gets something wrong, it is corrected in place with a dated note a
 
 ## Following NEPA Next
 
-Records and reports share a [feed](feed.xml) that any feed reader can follow, and every Friday edition is listed on the [past editions](editions/index.html) page. Maps and figures for the region are at [NEPA Data](https://nepadata.com).
+Records and reports share a [feed](feed.xml) that any feed reader can follow, and every Friday edition is listed on the [past editions](editions/index.html) page. Open data, maps and plain readings for the ten counties are at [NEPA Data](https://nepadata.com), a NEPA Next project.
