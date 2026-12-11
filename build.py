@@ -366,18 +366,24 @@ SCALE_FILL = {"region": "#1d4f91", "pa": "#3570b6", "appalachia": "#86b2e3", "na
 SCALE_INK = {"region": "#ffffff", "pa": "#ffffff", "appalachia": "#14212b", "nation": "#14212b"}
 
 
+STEP_PATH = "M8.5 30.5H16.5V22.5H24.5V14.5H30"
+
+
 def logo(size=40):
-    """The mark: a blue tile with an N, and a small ochre dot after it, for next."""
+    """The mark: a blue tile with two white steps rising, and an ochre dot on the top step, for next."""
     return ('<svg class="logo" width="' + str(size) + '" height="' + str(size) + '" viewBox="0 0 40 40" '
             'aria-hidden="true" focusable="false"><rect class="lg-bg" width="40" height="40" rx="9" fill="#1d4f91"/>'
-            '<path class="lg-n" d="M11.5 29V11.5L26 29V11.5" fill="none" stroke="#ffffff" stroke-width="4.4" '
-            'stroke-linecap="round" stroke-linejoin="round"/><circle class="lg-dot" cx="32" cy="28.6" r="2.9" '
+            '<path class="lg-steps" d="' + STEP_PATH + '" fill="none" stroke="#ffffff" stroke-width="3.6" '
+            'stroke-linecap="round" stroke-linejoin="round"/><circle class="lg-dot" cx="31" cy="14.5" r="3.4" '
             'fill="#e3a956"/></svg>')
 
 
 FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" '
-           'fill="#1d4f91"/><path d="M11.5 29V11.5L26 29V11.5" fill="none" stroke="#ffffff" stroke-width="4.4" '
-           'stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="28.6" r="2.9" fill="#e3a956"/></svg>\n')
+           'fill="#1d4f91"/><path d="' + STEP_PATH + '" fill="none" stroke="#ffffff" stroke-width="3.6" '
+           'stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="14.5" r="3.4" fill="#e3a956"/></svg>\n')
+
+
+WORDMARK = '<span class="word"><span class="w1">NEPA</span><span class="w2">NEXT</span></span>'
 
 
 def scale_bar(counts, total, label):
@@ -631,7 +637,7 @@ def page(rel, title, body, current="", description="", notes=False, wide=False):
 <body class=\"""" + ("wide" if wide else "narrow") + """\">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="mast">
-  <a class="brand" href=\"""" + up + """index.html">""" + logo() + """<span class="word">NEPA <span>Next</span></span></a>
+  <a class="brand" href=\"""" + up + """index.html" aria-label="NEPA Next, home">""" + logo() + WORDMARK + """</a>
   <nav aria-label="Site">""" + links + """</nav>
 </header>
 <main id="main">
@@ -737,7 +743,7 @@ def landing(edition, record, chart, reports, resources, rundown, up=""):
     rhref = "records/" + record["slug"] + ".html"
 
     hero = ('<section class="hero">\n<p class="edition">Edition ' + esc(m["number"]) + ", " + day_date(d) + "</p>\n"
-            "<h1>NEPA Next</h1>\n"
+            '<h1 class="hero-name" aria-label="NEPA Next"><span class="w1">NEPA</span><span class="w2">NEXT</span></h1>\n'
             '<p class="lede">The home base of the NEPA Next project for Northeastern Pennsylvania. Updated every '
             "Friday.</p>\n</section>")
 
