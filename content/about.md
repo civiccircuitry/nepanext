@@ -2,6 +2,8 @@ title: About NEPA Next
 ---
 NEPA Next is a civic and policy lab for the ten counties of Northeastern Pennsylvania: Carbon, Columbia, Lackawanna, Luzerne, Monroe, Pike, Schuylkill, Susquehanna, Wayne and Wyoming. This site is its home base, updated every Friday.
 
+NEPA Next is a project of [Civic Circuitry](https://civiccircuitry.com), the community program of [Junctura Media](https://junctura.org), a Pennsylvania business in Wilkes-Barre. NEPA Next in turn runs [NEPA Data](https://nepadata.com), which holds open data, maps and plain readings for the same ten counties.
+
 ## What each Friday brings
 
 1. **The record**: the week's public decisions, with a source for every item.
@@ -31,7 +33,7 @@ Articles from regional and state outlets, public notices, and the posts of organ
 
 ## Who edits it
 
-The editor is Frank Sindaco. He works with the Eastern Pennsylvania Coalition for Abandoned Mine Reclamation and serves on the Luzerne County Planning Commission; any item that touches either says so, and matters before the planning commission are kept general.
+The editor is Frank Sindaco. He owns and runs Junctura Media and its community program, Civic Circuitry, which together publish NEPA Next and NEPA Data. He also works with the Eastern Pennsylvania Coalition for Abandoned Mine Reclamation and serves on the Luzerne County Planning Commission; any item that touches either says so, and matters before the planning commission are kept general.
 
 ## Corrections
 
