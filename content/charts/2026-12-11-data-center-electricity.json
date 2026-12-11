@@ -1,0 +1,28 @@
+{
+  "title": "Electricity used by the country's data centers",
+  "date": "2026-12-11",
+  "kind": "timeline",
+  "unit": "terawatt hours",
+  "axis": "Terawatt hours a year",
+  "ymax": 600,
+  "grid": [0, 200, 400, 600],
+  "takeaway": "The federal estimate has data center use near 60 terawatt hours a year until 2016, 176 in 2023, and 325 to 580 by 2028.",
+  "points": [
+    {"year": 2014, "value": 60, "label": "about 60", "short": "~60"},
+    {"year": 2016, "value": 60, "label": "about 60", "short": "~60"},
+    {"year": 2018, "value": 76, "label": "about 76", "short": "~76"},
+    {"year": 2023, "value": 176, "label": "176"}
+  ],
+  "range": {"year": 2028, "low": 325, "high": 580, "label": "325 to 580, a range of scenarios"},
+  "source": "Lawrence Berkeley National Laboratory, 2024 United States Data Center Energy Usage Report (December 2024)",
+  "source_url": "https://eta-publications.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report",
+  "note": "Only the years this reading takes from the report are drawn, and the bars are not joined. The striped bar is the 2028 range.",
+  "columns": ["Year", "Terawatt hours", "Share of United States electricity use"],
+  "rows": [
+    ["2014", "about 60", ""],
+    ["2016", "about 60", ""],
+    ["2018", "about 76", "1.9%"],
+    ["2023", "176", "4.4%"],
+    ["2028 (estimate)", "325 to 580", "6.7% to 12.0%"]
+  ]
+}

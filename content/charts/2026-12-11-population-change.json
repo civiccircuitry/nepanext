@@ -1,0 +1,27 @@
+{
+  "title": "Population change, 2010 to 2024",
+  "date": "2026-12-11",
+  "kind": "signed-bars",
+  "decimals": 1,
+  "suffix": "%",
+  "axis": "Percent change in population, 2010 to July 2024",
+  "takeaway": "Appalachian Pennsylvania, the 52 counties that include all ten NEPA Next covers, lost 2.2 percent of its people while the rest of the state grew 7.1 percent.",
+  "data": [
+    {"label": "United States", "value": 10.0},
+    {"label": "Appalachian Region", "value": 4.9},
+    {"label": "Pennsylvania", "value": 2.9},
+    {"label": "Rest of Pennsylvania", "value": 7.1, "note": "the 15 counties outside the Appalachian Region"},
+    {"label": "Appalachian Pennsylvania", "value": -2.2, "note": "52 counties, the region's ten among them"}
+  ],
+  "source": "Population Reference Bureau for the Appalachian Regional Commission, The Appalachian Region: A Data Overview from the 2020-2024 American Community Survey (2026), Table 1.1",
+  "source_url": "https://www.arc.gov/wp-content/uploads/2026/07/PRB_ARC_Chartbook_ACS_2020_2024_FINAL.pdf",
+  "note": "The figures are for all 52 Appalachian counties of Pennsylvania together, not for the ten counties alone.",
+  "columns": ["Area", "Population, July 2024", "Change since 2010"],
+  "rows": [
+    ["United States", "340,110,988", "+10.0%"],
+    ["Appalachian Region", "26,785,329", "+4.9%"],
+    ["Pennsylvania", "13,078,751", "+2.9%"],
+    ["Rest of Pennsylvania (15 counties)", "7,412,221", "+7.1%"],
+    ["Appalachian Pennsylvania (52 counties)", "5,666,530", "-2.2% (126,185 fewer people)"]
+  ]
+}

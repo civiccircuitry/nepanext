@@ -1,6 +1,13 @@
 title: About NEPA Next
 ---
-NEPA Next keeps a weekly record of public decisions, and the developments behind them, in the ten counties of Northeastern Pennsylvania: Carbon, Columbia, Lackawanna, Luzerne, Monroe, Pike, Schuylkill, Susquehanna, Wayne and Wyoming.
+NEPA Next follows public decisions, and the developments behind them, in the ten counties of Northeastern Pennsylvania: Carbon, Columbia, Lackawanna, Luzerne, Monroe, Pike, Schuylkill, Susquehanna, Wayne and Wyoming. It publishes every Friday.
+
+## What each Friday brings
+
+1. **The record**: the week's public decisions, with a source for every item.
+2. **A chart of the week**, drawn from a public source, with its numbers in a table beneath it.
+3. **Reports at three scales**: the United States, Pennsylvania and the ten counties. A reading sets out what one source or body of evidence says and where its edges are. A piece, when there is one, is the editor's own argument and is marked as his.
+4. **Just development**: ordinances other places in the region have passed, public guidance, and the work of partner organizations such as ReImagine Appalachia, each credited and linked to its own pages.
 
 ## What a record is
 
@@ -8,7 +15,7 @@ Each week's record says what the sources report: what was decided or proposed, b
 
 Every item is filed under one or more [topics](topics/index.html) and the [counties](places/index.html) it names, so a single subject, such as data centers, can be followed from week to week.
 
-## The standards each record keeps
+## The standards every record and report keeps
 
 1. **Two sources or the public record.** An item is told as fact only when the public record (an agenda, minutes, a notice, an order, a release) or two independent outlets carry it. Outlets that share their stories count as one. Anything reported by one outlet alone, or only in a headline, is listed under Still open with its one source named.
 2. **The sources' own words for people.** People are named as the sources name them, officials with their office.
@@ -29,6 +36,6 @@ The editor is Frank Sindaco. He works with the Eastern Pennsylvania Coalition fo
 
 When a record gets something wrong, it is corrected in place with a dated note at its foot saying what changed. Every correction is also listed on the [corrections page](corrections.html).
 
-## Following the record
+## Following NEPA Next
 
-The record has a [feed](feed.xml) that any feed reader can follow. Maps and figures for the region are at [NEPA Data](https://nepadata.com).
+Records and reports share a [feed](feed.xml) that any feed reader can follow, and every Friday edition is listed on the [past editions](editions/index.html) page. Maps and figures for the region are at [NEPA Data](https://nepadata.com).
