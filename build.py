@@ -37,6 +37,9 @@ CONTENT = os.path.join(ROOT, "content")
 SITE_NAME = "NEPA Next"
 TAGLINE = "A civic and policy lab for Northeastern Pennsylvania, updated every Friday"
 BASE_URL = "https://nepanext.com/"
+# Stripe payment links for the support block in the footer. Empty means no block is shown.
+SUPPORT_ONCE = ""
+SUPPORT_MONTHLY = ""
 
 # The plain words readers see. Each has a short line for the top of its page.
 TOPICS = {
@@ -632,11 +635,32 @@ def page(rel, title, body, current="", description="", notes=False, wide=False):
   <p>Follow by <a href=\"""" + up + """feed.xml">feed</a>. See <a href=\"""" + up + """editions/index.html">past editions</a>.
   Mistakes are corrected in place and listed on the <a href=\"""" + up + """corrections.html">corrections</a> page.
   Open data and maps for the region are at <a href="https://nepadata.com">NEPA Data</a>, a NEPA Next project.</p>
-  </div>
+""" + support_block() + """  </div>
 </footer>
 </body>
 </html>
 """
+
+
+def support_block():
+    if not SUPPORT_ONCE:
+        return ""
+    buttons = '<a class="btn-sup" href="' + esc(SUPPORT_ONCE) + '">Support once</a>'
+    if SUPPORT_MONTHLY:
+        buttons += ' <a class="btn-sup" href="' + esc(SUPPORT_MONTHLY) + '">Support monthly</a>'
+    return ('  <div class="support"><p class="support-ask">NEPA Next is free to read. If it is useful to you, you can help keep it going.</p>\n'
+            '  <p class="support-btns">' + buttons + '</p>\n'
+            '  <p class="support-note">NEPA Next is a Civic Circuitry project of Junctura Media, a Pennsylvania business. '
+            'Support payments go through Stripe and are not tax deductible.</p></div>\n')
+
+
+def check_support():
+    for u in (SUPPORT_ONCE, SUPPORT_MONTHLY):
+        if u and not u.startswith("https://buy.stripe.com/"):
+            return ["support link is not a Stripe payment link: " + u]
+    if SUPPORT_MONTHLY and not SUPPORT_ONCE:
+        return ["a monthly support link needs a one time link too"]
+    return []
 
 
 def topic_href(t, up):
@@ -1071,7 +1095,7 @@ def build():
                          feed_items[0][0] + "T12:00:00Z</updated>\n<author><name>" + SITE_NAME + "</name></author>\n" +
                          entries + "</feed>\n")
 
-    problems = check_public(pages)
+    problems = check_public(pages) + check_support()
     if problems:
         sys.exit("Build stopped, nothing written:\n  " + "\n  ".join(problems))
 

@@ -278,6 +278,13 @@ body.narrow main > .rundown { max-width: 52rem; }
 .foot { border-top: 1px solid var(--rule); margin-top: 2rem; padding: 1.75rem 0 3rem; color: var(--muted); font-size: 0.95rem; }
 .foot-brand { display: flex; align-items: center; gap: 0.6rem; color: var(--ink); }
 .foot-in p { max-width: 46rem; }
+.support { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+.support-ask { color: var(--ink); }
+.support-btns { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.btn-sup { display: inline-block; padding: 0.55rem 1.1rem; border-radius: 6px; border: 1.5px solid var(--blue); color: var(--blue); font-weight: 600; text-decoration: none; }
+.btn-sup:hover { background: var(--blue); color: var(--paper); }
+.btn-sup:focus-visible { outline: 2px solid var(--ochre); outline-offset: 2px; }
+.support-note { font-size: 0.88rem; }
 
 @media (max-width: 30rem) {
   body { font-size: 1.0625rem; }
