@@ -35,7 +35,7 @@ import markdown
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(ROOT, "content")
 SITE_NAME = "NEPA Next"
-TAGLINE = "The home base of the NEPA Next project for Northeastern Pennsylvania"
+TAGLINE = "A civic lab for Northeastern Pennsylvania, updated every Friday"
 BASE_URL = "https://nepanext.com/"
 
 # The plain words readers see. Each has a short line for the top of its page.
@@ -366,18 +366,24 @@ SCALE_FILL = {"region": "#1d4f91", "pa": "#3570b6", "appalachia": "#86b2e3", "na
 SCALE_INK = {"region": "#ffffff", "pa": "#ffffff", "appalachia": "#14212b", "nation": "#14212b"}
 
 
+STEP_PATH = "M8.5 30.5H16.5V22.5H24.5V14.5H30"
+
+
 def logo(size=40):
-    """The mark: a blue tile with an N, and a small ochre dot after it, for next."""
+    """The mark: a blue tile with two white steps rising, and an ochre dot on the top step, for next."""
     return ('<svg class="logo" width="' + str(size) + '" height="' + str(size) + '" viewBox="0 0 40 40" '
             'aria-hidden="true" focusable="false"><rect class="lg-bg" width="40" height="40" rx="9" fill="#1d4f91"/>'
-            '<path class="lg-n" d="M11.5 29V11.5L26 29V11.5" fill="none" stroke="#ffffff" stroke-width="4.4" '
-            'stroke-linecap="round" stroke-linejoin="round"/><circle class="lg-dot" cx="32" cy="28.6" r="2.9" '
+            '<path class="lg-steps" d="' + STEP_PATH + '" fill="none" stroke="#ffffff" stroke-width="3.6" '
+            'stroke-linecap="round" stroke-linejoin="round"/><circle class="lg-dot" cx="31" cy="14.5" r="3.4" '
             'fill="#e3a956"/></svg>')
 
 
 FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" '
-           'fill="#1d4f91"/><path d="M11.5 29V11.5L26 29V11.5" fill="none" stroke="#ffffff" stroke-width="4.4" '
-           'stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="28.6" r="2.9" fill="#e3a956"/></svg>\n')
+           'fill="#1d4f91"/><path d="' + STEP_PATH + '" fill="none" stroke="#ffffff" stroke-width="3.6" '
+           'stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="14.5" r="3.4" fill="#e3a956"/></svg>\n')
+
+
+WORDMARK = '<span class="word"><span class="w1">NEPA</span><span class="w2">NEXT</span></span>'
 
 
 def scale_bar(counts, total, label):
@@ -631,7 +637,7 @@ def page(rel, title, body, current="", description="", notes=False, wide=False):
 <body class=\"""" + ("wide" if wide else "narrow") + """\">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="mast">
-  <a class="brand" href=\"""" + up + """index.html">""" + logo() + """<span class="word">NEPA <span>Next</span></span></a>
+  <a class="brand" href=\"""" + up + """index.html" aria-label="NEPA Next, home">""" + logo() + WORDMARK + """</a>
   <nav aria-label="Site">""" + links + """</nav>
 </header>
 <main id="main">
@@ -639,10 +645,10 @@ def page(rel, title, body, current="", description="", notes=False, wide=False):
 </main>
 <footer class="foot">
   <div class="foot-in">
-  <p class="foot-brand">""" + logo(28) + """<span>NEPA Next is a project for Northeastern Pennsylvania. This site is its home base, updated every Friday.</span></p>
+  <p class="foot-brand">""" + logo(28) + """<span>NEPA Next is a civic lab for Northeastern Pennsylvania. This site is its home base, updated every Friday.</span></p>
   <p>Follow by <a href=\"""" + up + """feed.xml">feed</a>. See <a href=\"""" + up + """editions/index.html">past editions</a>.
   Mistakes are corrected in place and listed on the <a href=\"""" + up + """corrections.html">corrections</a> page.
-  Maps and figures for the region are at <a href="https://nepadata.com">NEPA Data</a>.</p>
+  Open data and maps for the region are at <a href="https://nepadata.com">NEPA Data</a>, a NEPA Next project.</p>
   </div>
 </footer>
 </body>
@@ -737,9 +743,10 @@ def landing(edition, record, chart, reports, resources, rundown, up=""):
     rhref = "records/" + record["slug"] + ".html"
 
     hero = ('<section class="hero">\n<p class="edition">Edition ' + esc(m["number"]) + ", " + day_date(d) + "</p>\n"
-            "<h1>NEPA Next</h1>\n"
-            '<p class="lede">The home base of the NEPA Next project for Northeastern Pennsylvania. Updated every '
-            "Friday.</p>\n</section>")
+            '<h1 class="hero-name" aria-label="NEPA Next"><span class="w1">NEPA</span><span class="w2">NEXT</span></h1>\n'
+            '<p class="sub">A civic lab for Northeastern Pennsylvania.</p>\n'
+            '<p class="lede">A weekly record of the region\'s public decisions, a rundown of news and research, reports, '
+            "and resources for development. Updated every Friday.</p>\n</section>")
 
     doors = []
     doors.append(door(rhref, "This week's record", len(items), "decisions and proposals, each with its sources",
@@ -764,6 +771,10 @@ def landing(edition, record, chart, reports, resources, rundown, up=""):
                                                                                    "from partners") + "</span>"
                               for t, n in types.items())))
     door_band = '<ul class="doors">' + "".join(doors) + "</ul>"
+    data_band = ('<section class="nd" aria-labelledby="nd-h">\n<div class="nd-text"><p class="nd-kicker">A NEPA Next project'
+                 '</p>\n<h2 id="nd-h">NEPA Data</h2>\n<p>Open data, maps and plain readings for the ten counties of '
+                 "Northeastern Pennsylvania: the region, work, living, and the datasets behind them.</p>\n"
+                 '</div>\n<p class="nd-go"><a class="btn-nd" href="https://nepadata.com">Open NEPA Data</a></p>\n</section>')
 
     chart_band = ('<section class="band cotw" aria-labelledby="cotw-h">\n<h2 class="band-h" id="cotw-h"><a href="charts/'
                   'index.html">Chart of the week</a></h2>\n' + chart_figure(chart, up, "h3") + "\n</section>")
@@ -781,7 +792,7 @@ def landing(edition, record, chart, reports, resources, rundown, up=""):
                 'in numbers</h2>\n<ol class="figs">' + cells + "</ol>\n</section>")
 
     coda = '<p class="next-ed">Next edition: ' + day_date(nxt) + ". " + '<a href="feed.xml">Follow by feed</a>.</p>'
-    return "\n".join([hero, door_band, chart_band, rd_band, figs, coda])
+    return "\n".join([hero, door_band, data_band, chart_band, rd_band, figs, coda])
 
 
 def load_rundowns():

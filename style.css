@@ -1,7 +1,7 @@
 /* NEPA Next. One typeface, Literata, self hosted under the SIL Open Font License (fonts/OFL.txt).
    The palette is river blue, for the Susquehanna and the Lackawanna and the Lehigh, with the ochre of
    iron in mine water kept for dates and for the one dot in the mark: the next thing. The mark is a
-   blue tile with an N. Every mark also carries its light color in the page itself, so nothing goes
+   blue tile with two steps rising to that dot; the name is set in capitals, NEPA in ink, NEXT in blue. Every mark also carries its light color in the page itself, so nothing goes
    blank before this file loads. */
 @font-face { font-family: "Literata"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/literata-latin-400-normal.woff2) format("woff2"); }
 @font-face { font-family: "Literata"; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/literata-latin-400-italic.woff2) format("woff2"); }
@@ -70,8 +70,9 @@ a:hover { text-decoration-thickness: 2px; }
 .logo { flex: none; }
 :root[data-theme="dark"] .logo .lg-bg { fill: #2a63ad; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo .lg-bg { fill: #2a63ad; } }
-.word { font-weight: 700; font-size: 1.7rem; line-height: 1; letter-spacing: -0.01em; }
-.word span { font-weight: 400; font-style: italic; color: var(--blue); }
+.word { font-weight: 700; font-size: 1.6rem; line-height: 1; letter-spacing: 0.03em; }
+.word .w1 { color: var(--ink); }
+.word .w2 { color: var(--blue); }
 nav { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; font-size: 1rem; }
 nav a { color: var(--ink); text-decoration: none; padding: 0.15rem 0; border-bottom: 2px solid transparent; }
 nav a:hover { border-bottom-color: var(--rule); }
@@ -170,6 +171,10 @@ body.wide main { padding-top: 0; }
 @media (min-width: 48rem) { .hero { margin: 0 -2rem; padding: 3rem 2rem 3.25rem; border-radius: 0 0 14px 14px; } }
 .edition { margin: 0 0 0.9rem; color: var(--on-deep-muted); font-size: 1rem; }
 .hero h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); line-height: 1.08; letter-spacing: -0.02em; max-width: 18ch; margin: 0 0 1rem; color: var(--on-deep); }
+.hero-name { letter-spacing: 0.03em; font-weight: 700; }
+.hero-name .w1 { color: var(--on-deep); }
+.hero-name .w2 { color: #a9cdf6; }
+.sub { font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 600; color: var(--on-deep); margin: -0.4rem 0 0.6rem; }
 .lede { font-size: 1.15rem; color: var(--on-deep-muted); max-width: 36rem; margin: 0; }
 .hero :focus-visible { outline-color: #e3a956; }
 
@@ -187,6 +192,16 @@ body.wide main { padding-top: 0; }
 .tl-t { font-size: 12px; fill: var(--muted); }
 .tl-dot { fill: var(--blue); }
 .tl-line { stroke: var(--rule); }
+
+/* NEPA Data, the sister project */
+.nd { display: grid; gap: 1rem 2rem; align-items: center; margin: 1.25rem 0 0; padding: 1.5rem 1.6rem; border-radius: 10px; border: 2px solid var(--blue); background: var(--paper); }
+@media (min-width: 48rem) { .nd { grid-template-columns: 1fr auto; } }
+.nd-kicker { margin: 0 0 0.2rem; color: var(--date); font-weight: 600; font-size: 0.95rem; }
+.nd h2 { margin: 0 0 0.4rem; font-size: 1.7rem; }
+.nd p { margin: 0; }
+.nd-text p:last-child { color: var(--muted); max-width: 40rem; }
+.btn-nd { display: inline-block; padding: 0.75rem 1.3rem; border-radius: 6px; background: var(--blue); color: var(--paper); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.btn-nd:hover { filter: brightness(1.1); }
 
 /* Bars split by scale */
 .sbar { display: flex; height: 1.4rem; border-radius: 4px; overflow: hidden; gap: 2px; }

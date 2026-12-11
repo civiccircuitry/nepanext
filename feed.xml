@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>NEPA Next</title>
-<subtitle>The home base of the NEPA Next project for Northeastern Pennsylvania</subtitle>
+<subtitle>A civic lab for Northeastern Pennsylvania, updated every Friday</subtitle>
 <link href="https://nepanext.com/"/>
 <link rel="self" href="https://nepanext.com/feed.xml"/>
 <id>https://nepanext.com/</id>
