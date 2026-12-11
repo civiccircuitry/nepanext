@@ -1,6 +1,6 @@
 title: About NEPA Next
 ---
-NEPA Next is a civic lab for the ten counties of Northeastern Pennsylvania: Carbon, Columbia, Lackawanna, Luzerne, Monroe, Pike, Schuylkill, Susquehanna, Wayne and Wyoming. This site is its home base, updated every Friday.
+NEPA Next is a civic and policy lab for the ten counties of Northeastern Pennsylvania: Carbon, Columbia, Lackawanna, Luzerne, Monroe, Pike, Schuylkill, Susquehanna, Wayne and Wyoming. This site is its home base, updated every Friday.
 
 ## What each Friday brings
 
@@ -8,7 +8,7 @@ NEPA Next is a civic lab for the ten counties of Northeastern Pennsylvania: Carb
 2. **The Rundown**: news, research and links from the region, the state, Appalachia and the nation, sorted by subject, each with a line on what its source reports. The Rundown points to what others report; unlike the record, it does not confirm each item itself.
 3. **A chart of the week**, drawn from a public source, with its numbers in a table beneath it.
 4. **Reports at three scales**: the United States, Pennsylvania and the ten counties. A reading sets out what one source or body of evidence says and where its edges are. A piece, when there is one, is the editor's own argument and is marked as his.
-5. **Just development**: ordinances other places in the region have passed, public guidance, and the work of partner organizations such as ReImagine Appalachia, each credited and linked to its own pages.
+5. **Policy and development**: the laws, rules and orders that bear on the region, ordinances other places in the region have passed, public guidance, and the work of partner organizations such as ReImagine Appalachia, each credited and linked to its own pages.
 
 ## What a record is
 

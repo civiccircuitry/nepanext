@@ -116,7 +116,7 @@ these, and stops if a field is missing, a subject or scale is unknown, or a link
 
 ## A resource
 
-One Markdown file in `content/network/` for the Just development page:
+One Markdown file in `content/network/` for the Policy and development page:
 
     title: The title as its source prints it
     type: Model
@@ -128,7 +128,7 @@ One Markdown file in `content/network/` for the Just development page:
     ---
     Two or three plain sentences on what it is.
 
-`type` is Opportunity, Model, Guide, or From the network. `date`, `topics` and `where` are
+`type` is Opportunity, Policy, Model, Guide, or From the network. `date`, `topics` and `where` are
 optional. An Opportunity should have a date. Work from partner organizations is linked to their
 own public pages and credited to them.
 

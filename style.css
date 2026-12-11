@@ -170,7 +170,7 @@ body.wide main { padding-top: 0; }
 .hero-name { letter-spacing: 0.03em; font-weight: 700; }
 .hero-name .w1 { color: var(--on-deep); }
 .hero-name .w2 { color: #a9cdf6; }
-.sub { font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 600; color: var(--on-deep); margin: -0.4rem 0 0.6rem; }
+.sub { font-size: clamp(1.3rem, 2.6vw, 1.7rem); line-height: 1.3; font-weight: 600; color: var(--on-deep); margin: -0.4rem 0 0.6rem; }
 .lede { font-size: 1.15rem; color: var(--on-deep-muted); max-width: 36rem; margin: 0; }
 .hero :focus-visible { outline-color: #e3a956; }
 
