@@ -35,7 +35,7 @@ import markdown
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(ROOT, "content")
 SITE_NAME = "NEPA Next"
-TAGLINE = "A civic lab for Northeastern Pennsylvania, updated every Friday"
+TAGLINE = "The home base of the NEPA Next project for Northeastern Pennsylvania"
 BASE_URL = "https://nepanext.com/"
 
 # The plain words readers see. Each has a short line for the top of its page.
@@ -57,12 +57,6 @@ TOPICS = {
 COUNTIES = ["Carbon County", "Columbia County", "Lackawanna County", "Luzerne County", "Monroe County",
             "Pike County", "Schuylkill County", "Susquehanna County", "Wayne County", "Wyoming County"]
 PLACES = COUNTIES + ["Pennsylvania"]
-
-# Where each county sits on the schematic map: (column, row). Roughly as the counties lie, not to scale.
-GRID = {"Susquehanna County": (1, 0), "Wayne County": (2, 0), "Wyoming County": (0, 1),
-        "Lackawanna County": (1, 1), "Pike County": (3, 1), "Columbia County": (0, 2),
-        "Luzerne County": (1, 2), "Monroe County": (2, 2), "Schuylkill County": (0, 3),
-        "Carbon County": (1, 3)}
 
 SCALES = {
     "United States": "The national picture: federal estimates, national markets and the rules that reach every state.",
@@ -645,7 +639,7 @@ def page(rel, title, body, current="", description="", notes=False, wide=False):
 </main>
 <footer class="foot">
   <div class="foot-in">
-  <p class="foot-brand">""" + logo(28) + """<span>NEPA Next is a civic lab for Northeastern Pennsylvania. New every Friday, with a source for every item.</span></p>
+  <p class="foot-brand">""" + logo(28) + """<span>NEPA Next is a project for Northeastern Pennsylvania. This site is its home base, updated every Friday.</span></p>
   <p>Follow by <a href=\"""" + up + """feed.xml">feed</a>. See <a href=\"""" + up + """editions/index.html">past editions</a>.
   Mistakes are corrected in place and listed on the <a href=\"""" + up + """corrections.html">corrections</a> page.
   Maps and figures for the region are at <a href="https://nepadata.com">NEPA Data</a>.</p>
@@ -743,9 +737,9 @@ def landing(edition, record, chart, reports, resources, rundown, up=""):
     rhref = "records/" + record["slug"] + ".html"
 
     hero = ('<section class="hero">\n<p class="edition">Edition ' + esc(m["number"]) + ", " + day_date(d) + "</p>\n"
-            "<h1>A civic lab for Northeastern Pennsylvania.</h1>\n"
-            '<p class="lede">It starts with the region\'s public decisions, the news and research behind them, and models '
-            "worth borrowing. New every Friday.</p>\n</section>")
+            "<h1>NEPA Next</h1>\n"
+            '<p class="lede">The home base of the NEPA Next project for Northeastern Pennsylvania. Updated every '
+            "Friday.</p>\n</section>")
 
     doors = []
     doors.append(door(rhref, "This week's record", len(items), "decisions and proposals, each with its sources",
